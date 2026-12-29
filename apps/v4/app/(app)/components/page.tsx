@@ -4,6 +4,7 @@ import Link from "next/link"
 import { pageMetadata } from "@/lib/page-metadata"
 import { WORKFLOW_PARTS } from "@/lib/parts"
 import { DevFeedback } from "@/components/dev/dev-feedback"
+import { GoingLive } from "@/components/marketing/going-live"
 import { Look, LookProvider, LookSwitcher } from "@/components/marketing/look"
 import { PartTile } from "@/components/marketing/part-tile"
 import { TrainingWall } from "@/components/marketing/training-wall"
@@ -62,6 +63,11 @@ export default function ComponentsPage() {
           </Look>
         </section>
       </DevFeedback>
+      <div className="border-t">
+        <div className="mx-auto w-full max-w-7xl px-4 py-20 md:px-6">
+          <GoingLive from="components" />
+        </div>
+      </div>
     </LookProvider>
   )
 }

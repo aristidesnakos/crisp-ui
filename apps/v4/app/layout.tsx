@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Analytics } from "@vercel/analytics/next"
 import { cn } from "cn"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 
@@ -111,6 +112,7 @@ export default function RootLayout({
             <TailwindIndicator />
           </ActiveThemeProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )

@@ -10,6 +10,7 @@ import { SITE_PARTS_LIST } from "@/lib/parts"
 import { getRegistryComponent } from "@/lib/registry"
 import { getSite, SITES } from "@/lib/sites"
 import { DevFeedback } from "@/components/dev/dev-feedback"
+import { GoingLive } from "@/components/marketing/going-live"
 import { PartActions } from "@/components/marketing/part-tile"
 import { WallQuiz } from "@/components/marketing/wall-quiz"
 
@@ -145,6 +146,8 @@ export default async function SitePage({ params }: Props) {
           </DevFeedback>
         )
       })}
+
+      <GoingLive from={site.slug} className="mt-24 border-t pt-16" />
 
       <nav
         aria-label="More"

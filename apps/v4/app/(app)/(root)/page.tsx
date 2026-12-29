@@ -8,15 +8,15 @@ import {
   KIT_PROMPT,
   SITE_PARTS_LIST,
 } from "@/lib/parts"
-import { PRO_PRICE } from "@/lib/plans"
+import { LAUNCH, REVIEW } from "@/lib/plans"
 import { DevFeedback } from "@/components/dev/dev-feedback"
 import { CopyActions, CopyLine } from "@/components/marketing/copy-actions"
+import { GoingLive } from "@/components/marketing/going-live"
 import { LookProvider } from "@/components/marketing/look"
 import { partPrompt } from "@/components/marketing/part-tile"
 import { Section } from "@/components/marketing/section"
 import { SiteCards } from "@/components/marketing/site-cards"
 import { SiteInspector } from "@/components/marketing/site-inspector"
-import { Button } from "@/registry/new-york-v4/ui/button"
 
 const title = `${heroCopy.lead} ${heroCopy.emphasis}`
 const metadataTitle = `${siteConfig.name} - ${title}`
@@ -75,7 +75,7 @@ async function LandingSite() {
             This is a working training site. Point at any part to see what it is
             and copy it, or hand the whole site to your AI agent.
           </p>
-          <div className="mt-6 mb-10 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             <CopyActions
               size="lg"
               item="the whole site"
@@ -84,6 +84,17 @@ async function LandingSite() {
               command={KIT_COMMAND}
             />
           </div>
+          <p className="mt-4 mb-10 max-w-2xl text-sm text-pretty text-muted-foreground">
+            Free, and it runs on sample data. Adding real people?{" "}
+            <Link
+              href="/pricing"
+              className="text-foreground underline underline-offset-4"
+            >
+              We check it for {REVIEW.price}, or launch it for you for{" "}
+              {LAUNCH.price}
+            </Link>
+            .
+          </p>
           <SiteInspector prompts={prompts} />
         </div>
       </section>
@@ -158,43 +169,6 @@ function LandingSites() {
   )
 }
 
-function LandingFree() {
-  return (
-    <DevFeedback name="Landing.Free">
-      <section className="py-20 md:py-28">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:grid-cols-2 md:gap-16 md:px-6">
-          <div className="flex flex-col items-start gap-4">
-            <h2 className="font-display text-4xl leading-tight text-balance">
-              Every part is free
-            </h2>
-            <p className="text-pretty text-muted-foreground">
-              Open source under the MIT licence. The code goes into your project
-              and it is yours: change it, ship it, use it for clients.
-            </p>
-            <Button size="lg" asChild>
-              <Link href="/components">See all components</Link>
-            </Button>
-          </div>
-          <div className="flex flex-col items-start gap-4">
-            <h2 className="font-display text-4xl leading-tight text-balance">
-              Going live is what we charge for
-            </h2>
-            <p className="text-pretty text-muted-foreground">
-              Parts are screens. Sign-in, a database and saved progress come
-              next. Pro will set those up in accounts you own, for {PRO_PRICE}{" "}
-              once per tool. It is coming soon; if you need it now, we can do it
-              for you.
-            </p>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/pricing">See pricing</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-    </DevFeedback>
-  )
-}
-
 export default function IndexPage() {
   return (
     <LookProvider>
@@ -202,7 +176,9 @@ export default function IndexPage() {
         <LandingSite />
         <LandingAgents />
         <LandingSites />
-        <LandingFree />
+        <div className="mx-auto w-full max-w-7xl px-4 py-20 md:px-6 md:py-28">
+          <GoingLive from="home" />
+        </div>
       </div>
     </LookProvider>
   )

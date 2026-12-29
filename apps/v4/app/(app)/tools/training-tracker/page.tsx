@@ -1,11 +1,11 @@
 import { type Metadata, type ResolvingMetadata } from "next"
 import Link from "next/link"
-import { Check, ChevronRight } from "lucide-react"
+import { ChevronRight } from "lucide-react"
 
 import { siteConfig } from "@/lib/config"
-import { PRO_FEATURES, PRO_PRICE } from "@/lib/plans"
 import { TRACKER_MOMENTS } from "@/lib/tools"
 import { DevFeedback } from "@/components/dev/dev-feedback"
+import { GoingLive } from "@/components/marketing/going-live"
 import { MakeItYours } from "@/components/marketing/make-it-yours"
 import { Moments } from "@/components/marketing/moments"
 import { Eyebrow, Section } from "@/components/marketing/section"
@@ -45,12 +45,6 @@ export async function generateMetadata(
     },
   }
 }
-
-const FREE = [
-  "The whole tool with sample data",
-  "Instructions for your AI assistant",
-  "The open building blocks it is made from",
-]
 
 const BLOCKS = [
   ["Status strip", "/docs/components/status-strip"],
@@ -93,7 +87,7 @@ export default function TrainingTrackerPage() {
               <Link href="/pricing">See pricing</Link>
             </Button>
             <p className="text-sm text-muted-foreground">
-              Free with sample data · Paid setup is coming soon
+              Free with sample data · Paid help to go live
             </p>
           </div>
         </header>
@@ -151,65 +145,9 @@ export default function TrainingTrackerPage() {
         </Section>
       </DevFeedback>
 
-      <DevFeedback name="Tool.TrainingTracker.Plans">
-        <Section
-          id="plans"
-          eyebrow="Free and Pro"
-          title="Try it free. Paid setup is coming."
-        >
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="flex flex-col gap-5 rounded-2xl border bg-background p-6 md:p-8">
-              <div>
-                <h3 className="font-medium">Free</h3>
-                <p className="font-display text-5xl">$0</p>
-              </div>
-              <ul className="flex list-none flex-col gap-2.5 p-0 text-sm">
-                {FREE.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-5 rounded-2xl border-2 border-brand bg-background p-6 md:p-8">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h3 className="flex items-center gap-2 font-medium">
-                    Pro
-                    <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-medium text-background">
-                      Coming soon
-                    </span>
-                  </h3>
-                  <p className="font-display text-5xl">
-                    {PRO_PRICE}{" "}
-                    <span className="font-sans text-base text-muted-foreground">
-                      once
-                    </span>
-                  </p>
-                </div>
-                <Button asChild variant="outline">
-                  <Link href="/pricing">See pricing</Link>
-                </Button>
-              </div>
-              <ul className="flex list-none flex-col gap-2.5 p-0 text-sm">
-                {PRO_FEATURES.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-brand"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Section>
-      </DevFeedback>
+      <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-28">
+        <GoingLive from="training-tracker" />
+      </div>
 
       <DevFeedback name="Tool.TrainingTracker.Yours">
         <Section
