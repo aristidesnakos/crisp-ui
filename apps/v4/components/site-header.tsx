@@ -22,9 +22,8 @@ export function SiteHeader() {
           />
           <MainNav items={siteConfig.navItems} className="hidden lg:flex" />
           <div className="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
-            {/* Real Good Site mockup: a CTA instead of a GitHub star count. */}
             <Button asChild size="sm">
-              <Link href="/tools/training-tracker">Try it free</Link>
+              <Link href="/components">Get the parts</Link>
             </Button>
             <Separator orientation="vertical" />
             <ModeSwitcher />

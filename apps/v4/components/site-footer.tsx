@@ -5,27 +5,28 @@ import { DevFeedback } from "@/components/dev/dev-feedback"
 
 const COLUMNS = [
   {
-    title: "Tools",
+    title: "Copy",
     links: [
-      ["Training tracker", "/tools/training-tracker"],
-      ["Calibration recall desk", "/docs/components/calibration-desk"],
-      ["All tools", "/tools"],
+      ["All components", "/components"],
+      ["The whole training site", "/#site"],
+      ["For AI assistants", "/docs/ai"],
     ],
   },
   {
     title: "Learn",
     links: [
-      ["How it works", "/#how-it-works"],
-      ["The five moments", "/docs/story"],
-      ["Pricing", "/pricing"],
+      ["MichiKanji, taken apart", "/sites/michikanji"],
+      ["Setian, taken apart", "/sites/setian"],
+      ["Docs", "/docs"],
+      ["llms.txt", "/llms.txt"],
     ],
   },
   {
-    title: "Build",
+    title: "Tools",
     links: [
-      ["Building blocks", "/docs/components"],
-      ["For AI assistants", "/docs/ai"],
-      ["llms.txt", "/llms.txt"],
+      ["Training tracker", "/tools/training-tracker"],
+      ["How tools work", "/tools#how-it-works"],
+      ["Pricing", "/pricing"],
     ],
   },
 ] as const
@@ -39,8 +40,7 @@ export function SiteFooter() {
             <div className="flex flex-col gap-3">
               <p className="font-display text-3xl">{siteConfig.name}</p>
               <p className="max-w-xs text-sm text-muted-foreground">
-                Finished tools for teams that need a paper trail. You know the
-                job; now you can build the tool.
+                Parts for sites that teach, onboard and check what people know.
               </p>
             </div>
             {COLUMNS.map((column) => (

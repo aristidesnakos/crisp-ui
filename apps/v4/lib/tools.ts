@@ -115,7 +115,7 @@ export type ShowcaseItem = {
 }
 
 /**
- * The landing's showcase grid. The first four are sites Ari built with Real Good Site
+ * Sites built with the parts, shown on /sites. The first four are sites Ari built with Real Good Site
  * parts (confirmed by Ari, 2026-10-06), so the label is "Built with", never
  * "Trusted by". List only a site that really uses the parts. The last tile is
  * the training tracker, shown as the place to start, not as a customer.
@@ -125,8 +125,8 @@ export const SHOWCASE: ShowcaseItem[] = [
     name: "Setian",
     href: "https://setian.ai",
     sector: "Education",
-    image: "/showcase/setian-hero.webp",
-    alt: "Setian home page hero: one clear calendar per child",
+    image: "/showcase/setian-home.webp",
+    alt: "Setian home page: a headline beside a phone showing a family calendar",
     kind: "built",
   },
   {

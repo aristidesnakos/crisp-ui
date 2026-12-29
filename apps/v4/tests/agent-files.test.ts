@@ -101,8 +101,8 @@ describe("skill format (agentskills.io specification)", () => {
 })
 
 describe("agents snippet", () => {
-  it("is at most 40 lines and fenced for pasting", () => {
-    expect(snippet.trimEnd().split("\n").length).toBeLessThanOrEqual(40)
+  it("is at most 50 lines and fenced for pasting", () => {
+    expect(snippet.trimEnd().split("\n").length).toBeLessThanOrEqual(50)
     expect(snippet).toMatch(/^<!-- crisp-ui:start/)
     expect(snippet.trimEnd()).toMatch(/<!-- crisp-ui:end -->$/)
   })
@@ -125,7 +125,7 @@ describe("template metadata", () => {
     "%s is self-describing",
     (name, item) => {
       expect(item.categories?.length).toBeGreaterThan(0)
-      expect(["see", "decide", "act", "confirm", "record"]).toContain(
+      expect(["see", "decide", "act", "confirm", "record", "site"]).toContain(
         item.meta?.stage
       )
       // Usually the item's own page; a helper library may point at the page

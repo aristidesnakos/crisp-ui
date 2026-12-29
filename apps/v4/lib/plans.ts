@@ -1,16 +1,60 @@
-// What Pro will include, in one place so /pricing and the tracker page cannot
-// drift apart. Pro is not for sale yet and the price is a placeholder, so every
-// surface that shows these must say "Coming soon". Write only what could be
-// built and tested; no "cannot be edited" (the record is as trustworthy as the
-// server that writes it) and no "one click" until a setup path has been tried.
+// The paid offers, in one place so every page that shows a price agrees.
+// The line: everything is free while it runs on sample data; the paid work is
+// getting it safely live with real people's records. Write only what one person
+// can deliver, and make no compliance or security-certification claims.
 
-export const PRO_PRICE = "$149"
+const BOOKING_URL = "https://cal.com/ari-nakos/chat"
 
-export const PRO_FEATURES = [
-  "Sign-in with roles: staff, managers, admins",
-  "Your own database, with access rules and tests",
-  "A record written by the server, never by the browser",
-  "Certificate uploads and spreadsheet import",
-  "Guided setup in accounts you own",
-  "12 months of updates",
-]
+export type OfferId = "review" | "launch"
+
+export type Offer = {
+  id: OfferId
+  name: string
+  price: string
+  note: string
+  blurb: string
+  cta: string
+  features: string[]
+}
+
+export const REVIEW: Offer = {
+  id: "review",
+  name: "Launch review",
+  price: "$350",
+  note: "once",
+  blurb:
+    "You built it with your AI assistant. We check it before people sign in.",
+  cta: "Book a launch review",
+  features: [
+    "We test sign-in and what each role can see and change",
+    "We try to open other people's records, so you know if someone else could",
+    "A written list of what to fix, most urgent first",
+    "One call to go through it",
+    "The $350 comes off the price if you then ask us to launch it",
+  ],
+}
+
+export const LAUNCH: Offer = {
+  id: "launch",
+  name: "Done-for-you launch",
+  price: "$1,500",
+  note: "once, for our first three launches",
+  blurb: "We take one training site or tracker live for you.",
+  cta: "Book a launch call",
+  features: [
+    "Your content, name and colours in place of the samples",
+    "Sign-in, and roles for who sees what",
+    "Progress and records saved in a database you own",
+    "A handover call, so you can run it without us",
+    "30 days of help after launch",
+  ],
+}
+
+export const OFFERS = [REVIEW, LAUNCH]
+
+/** The booking page, with the offer already written in the notes. */
+export function bookingUrl(offer?: Offer) {
+  return offer
+    ? `${BOOKING_URL}?notes=${encodeURIComponent(`I'm interested in: ${offer.name} (${offer.price})`)}`
+    : BOOKING_URL
+}

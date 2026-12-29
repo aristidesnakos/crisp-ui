@@ -29,6 +29,16 @@ const REGISTRY_URL = "https://realgood.site/r/"
 
 /** The story order: where each pattern sits, as "comes after" and "leads to". */
 const STORY: Record<string, { after: string[]; leadsTo: string[] }> = {
+  "site-header": { after: [], leadsTo: ["onboarding-form", "lesson-sidebar"] },
+  "onboarding-form": { after: ["site-header"], leadsTo: ["lesson-sidebar"] },
+  "lesson-sidebar": { after: ["onboarding-form"], leadsTo: ["quiz"] },
+  quiz: { after: ["lesson-sidebar"], leadsTo: ["feedback-widget"] },
+  "day-agenda": { after: ["lesson-sidebar"], leadsTo: ["feedback-widget"] },
+  "feedback-widget": {
+    after: ["quiz", "day-agenda"],
+    leadsTo: ["learning-site"],
+  },
+  "learning-site": { after: ["feedback-widget"], leadsTo: ["status-strip"] },
   "status-strip": {
     after: [],
     leadsTo: ["data-table", "recipient-roster"],
@@ -59,10 +69,6 @@ const STORY: Record<string, { after: string[]; leadsTo: string[] }> = {
   },
   "notify-envelope": {
     after: ["confirm-send"],
-    leadsTo: ["audit-timeline"],
-  },
-  quiz: {
-    after: ["confirm-send", "notify-envelope"],
     leadsTo: ["audit-timeline"],
   },
   "audit-timeline": {

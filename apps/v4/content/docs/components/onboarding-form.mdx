@@ -1,0 +1,153 @@
+---
+title: Onboarding form
+description: One question at a time, with a progress bar, a way back and a clear message when an answer is missing.
+---
+
+<ComponentPreview styleName="radix-nova" name="onboarding-form-demo" />
+
+Use it for the first visit: who someone is, what they already know, what to show them first. One question a screen is easier to finish than a page of fields.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://realgood.site/r/onboarding-form.json
+```
+
+This also adds the shadcn `button` and `input`, the `onboarding` helpers, and installs `lucide-react`.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/crisp/ui/onboarding-form.tsx"
+  title="components/ui/onboarding-form.tsx"
+/>
+
+<ComponentSource
+  src="registry/crisp/lib/onboarding.ts"
+  title="lib/onboarding.ts"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { OnboardingForm } from "@/components/ui/onboarding-form"
+
+export function Welcome() {
+  return (
+    <OnboardingForm
+      steps={[
+        {
+          id: "role",
+          title: "Where will you be working?",
+          type: "one",
+          options: [
+            { value: "kitchen", label: "Kitchen" },
+            { value: "floor", label: "Front of house" },
+          ],
+        },
+        { id: "email", title: "Where do we send your rota?", type: "email" },
+      ]}
+      onComplete={async (answers) => {
+        await saveProfile(answers)
+      }}
+      done="Thanks. Your lessons are ready."
+    />
+  )
+}
+```
+
+## Notes
+
+- **Nothing is lost on a failed save.** If `onComplete` rejects, the form says so and keeps every answer.
+- **Going back keeps answers.** Back never clears what someone typed or picked.
+- **Focus follows the question.** On each step the new question takes focus, so screen readers read it.
+- **Check answers on your server too.** `answerProblems(steps, answers)` applies the same rules and has no React in it.
+
+## What it does not do
+
+- **It does not store or send anything.** Do that in `onComplete`.
+- **It does not branch.** Every person gets the same steps. Change `steps` yourself if you need a different path.
+- **A reload starts again.** Answers are in memory only.
+
+## Props
+
+| Prop          | Type                                 | Description                                                      |
+| ------------- | ------------------------------------ | ---------------------------------------------------------------- |
+| `steps`       | `OnboardingStep[]`                   | The questions, in order. Required.                               |
+| `onComplete`  | `(answers) => void \| Promise<void>` | Called with every answer. Required.                              |
+| `finishLabel` | `string`                             | Last button. Default "Finish".                                   |
+| `done`        | `ReactNode`                          | Shown after a successful save. Can be a function of the answers. |
+
+### OnboardingStep
+
+| Field         | Type                                   | Description                         |
+| ------------- | -------------------------------------- | ----------------------------------- |
+| `id`          | `string`                               | The key the answer is stored under. |
+| `title`       | `string`                               | The question.                       |
+| `hint`        | `string`                               | A quieter line under it.            |
+| `type`        | `"one" \| "many" \| "text" \| "email"` | How it is answered.                 |
+| `options`     | `{ value, label, description? }[]`     | For `one` and `many`.               |
+| `placeholder` | `string`                               | For `text` and `email`.             |
+| `optional`    | `boolean`                              | Lets the person skip it.            |
+
+## Agent prompt
+
+Paste this into your coding agent (Claude Code, Cursor, Codex or similar) in your project. Replace the bracketed parts with your own.
+
+```text
+Goal: add a first-visit form to my [course or staff site] that asks [your 2 to 5 questions], one at a time.
+
+Install: npx shadcn@latest add https://realgood.site/r/onboarding-form.json
+Read the installed files (components/ui/onboarding-form.tsx, lib/onboarding.ts) before writing any code. Do not guess props.
+
+Contract:
+<OnboardingForm steps={OnboardingStep[]} onComplete={(answers) => Promise} finishLabel? done? />
+OnboardingStep = { id, title, hint?, type: "one" | "many" | "text" | "email", options?, placeholder?, optional? }
+
+Wiring rule: save in onComplete and throw if the save fails. On the server, reject the request unless answerProblems(steps, answers) returns []. Ask only what we use.
+
+States to handle: unanswered (message shown), answered, back, saving, save failed (answers kept), done.
+
+Acceptance checks (run them and show me the output):
+1. Typecheck and lint pass.
+2. Continue without an answer shows a message and stays on the step.
+3. A rejected onComplete shows the retry message and keeps the answers.
+4. Back shows the earlier answer.
+
+UI only: storage, consent and retention are mine to build. No new dependencies or abstractions beyond this. If something is unclear, ask me.
+```
+
+## Examples by sector
+
+Example data only, to show the wording. These are not claims about any real organisation.
+
+- **Education.** Which class someone teaches, and which tools they have used before.
+- **Manufacturing.** Which line someone joins, and which machines they are signed off on.
+- **Engineering.** Which team someone joins, and which drawing tools they know.
+- **Health.** Which ward someone joins, and which modules they have finished. Staff only; no patient data.
+
+## Next
+
+Comes after: [`site-header`](/docs/components/site-header). Leads to: [`lesson-sidebar`](/docs/components/lesson-sidebar).

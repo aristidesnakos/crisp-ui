@@ -3,10 +3,11 @@ import Link from "next/link"
 import { cn } from "cn"
 import { Check } from "lucide-react"
 
-import { siteConfig } from "@/lib/config"
-import { PRO_FEATURES, PRO_PRICE } from "@/lib/plans"
+import { pageMetadata } from "@/lib/page-metadata"
+import { LAUNCH, REVIEW, type Offer } from "@/lib/plans"
 import { DevFeedback } from "@/components/dev/dev-feedback"
-import { Eyebrow, Section } from "@/components/marketing/section"
+import { BookButton } from "@/components/marketing/book-button"
+import { Section } from "@/components/marketing/section"
 import {
   Accordion,
   AccordionContent,
@@ -15,77 +16,52 @@ import {
 } from "@/registry/new-york-v4/ui/accordion"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
-const title = "Pricing"
-const description =
-  "Free to try with sample data, and the building blocks are open source. Paid setup for going live is coming soon; ask us if you want help now."
-
-export async function generateMetadata(
+export function generateMetadata(
   _props: unknown,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  // This openGraph replaces the layout's whole object, so carry over the
-  // layout's card. Twitter falls back to it.
-  const { openGraph } = await parent
-  const socialTitle = `${title} - ${siteConfig.name}`
-
-  return {
-    title,
-    description,
-    alternates: { canonical: "/pricing" },
-    openGraph: {
-      type: "website",
-      url: "/pricing",
-      title: socialTitle,
-      description,
-      siteName: siteConfig.name,
-      images: openGraph?.images,
+  return pageMetadata(
+    {
+      title: "Pricing",
+      description: `Every part is free. When real people will use your site, we check it for ${REVIEW.price} or launch it for you for ${LAUNCH.price}.`,
+      path: "/pricing",
     },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description,
-    },
-  }
+    parent
+  )
 }
 
-const PLANS = [
-  {
-    name: "Free",
-    price: "$0",
-    note: "forever",
-    blurb: "See the tracker working and build with the open parts.",
-    cta: { label: "Try the tracker", href: "/tools/training-tracker" },
-    features: [
-      "The training tracker with sample data",
-      "Instructions for your AI assistant",
-      "All building blocks, open source (MIT)",
-      "The calibration recall desk, as a worked example",
-    ],
-  },
-  {
-    name: "Pro",
-    price: PRO_PRICE,
-    note: "once, per tool",
-    blurb: "Not open yet. Take one tool live in accounts you own.",
-    cta: { label: "Ask about Pro", href: "https://cal.com/ari-nakos/chat" },
-    featured: true,
-    soon: true,
-    features: PRO_FEATURES,
-  },
-  {
-    name: "Done for you",
-    price: "$900",
-    note: "from, once",
-    blurb: "We set it up and hand it over working.",
-    cta: { label: "Chat with us", href: "https://cal.com/ari-nakos/chat" },
-    features: [
-      "The tracker connected to your own sign-in and database",
-      "Your people and training loaded from your spreadsheet",
-      "Email sent from your own address",
-      "A walkthrough with your team",
-      "30 days of help after launch",
-    ],
-  },
+const FREE = {
+  name: "Do it yourself",
+  price: "$0",
+  note: "forever",
+  blurb: "Copy any part, or the whole training site, and build with it.",
+  features: [
+    "Every component, open source (MIT)",
+    "The six-part training site, wired together",
+    "A prompt for your AI assistant with every part",
+    "The training tracker with sample data",
+  ],
+}
+
+const PLANS = [FREE, REVIEW, LAUNCH]
+
+const STEPS = [
+  [
+    "Book a call",
+    "Free, and you don't need to prepare. Tell us who the site is for and what you have so far. If you don't need us, we'll say so.",
+  ],
+  [
+    "Get it in writing",
+    "We send what we will do, the date and the fixed price. Nothing is owed until you agree to it.",
+  ],
+  [
+    "We do the work",
+    "In accounts you own. You see it on a private link before anyone else does.",
+  ],
+  [
+    "It's yours",
+    "A review ends with your fix list. A launch ends with a live site, a handover call and 30 days of help.",
+  ],
 ]
 
 const COSTS = [
@@ -97,24 +73,36 @@ const COSTS = [
 
 const FAQ = [
   [
-    "Do I need to know how to code?",
-    "You don't write code. You answer four questions and hand the result to an AI assistant such as Lovable or Claude, which does the building. The instructions tell it to ask you rather than guess, and to show you the results of its checks. You still read those results and create the accounts it asks for.",
+    "Which one do I need?",
+    `If you or your AI assistant already built it, book the review. If you have the content but no working site, book the launch. If you are not sure, start with the review: its ${REVIEW.price} comes off the launch price.`,
+  ],
+  [
+    "Would a ready-made training platform be better?",
+    "Often, yes. If you only need to assign courses and see who finished, a platform such as TalentLMS costs less to start and is ready today. Come to us when the site is part of what you sell, or has to look and work like your own.",
+  ],
+  [
+    "What is not included in a launch?",
+    "Writing your lessons, custom features beyond the parts on this site, and the running costs listed on this page. If you need more, we price it in writing before we start.",
+  ],
+  [
+    "What happens after the first three launches?",
+    `The price goes up. ${LAUNCH.price} is for the first three, while we learn what launches need. Your price is fixed once we agree it.`,
+  ],
+  [
+    "Can I do all of it myself?",
+    "Yes. Every part is open source under the MIT licence, and each one comes with instructions for your AI assistant. Nothing is held back. You pay for our time and judgement, not for the code.",
   ],
   [
     "Where do our records live?",
-    "In accounts you own: your own database and your own hosting. Real Good Site never stores or sees your people's records.",
+    "In accounts you own: your own database and your own hosting. You give us access for the work and remove it when we are done.",
   ],
   [
     "Does this make us compliant?",
-    "No tool can do that on its own. Real Good Site makes the careful way the easy way: a count before every send, a reason on every sign-off, and a record your server writes. Access, retention and policy stay your decisions.",
+    "No tool or review can do that on its own. We check that people see only what they should, and we tell you what we tested. It is not a security certificate. Access, retention and policy stay your decisions.",
   ],
   [
-    "What is open source?",
-    "Every building block, under the MIT licence, on GitHub. What we plan to charge for is the setup: sign-in, database rules and updates. Paid setup is not open yet.",
-  ],
-  [
-    "Can I set it up for my clients?",
-    "Yes. The building blocks are MIT-licensed, so you can use them for clients today. Paid setup is coming soon; ask us about terms for agencies.",
+    "Can you do this for my clients?",
+    "Yes. The licence lets you use the parts for clients, and we can review or launch a client's site for you. Mention it on the call.",
   ],
 ]
 
@@ -123,13 +111,12 @@ export default function PricingPage() {
     <div className="flex flex-1 flex-col">
       <DevFeedback name="Pricing.Hero">
         <header className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 pt-20 pb-14 text-center md:px-6 md:pt-24">
-          <Eyebrow>Pricing</Eyebrow>
           <h1 className="font-display text-5xl leading-[0.98] tracking-tight text-balance md:text-7xl">
-            Try free. Pay when it&apos;s real.
+            Free until it&apos;s real people
           </h1>
           <p className="max-w-xl text-lg text-pretty text-muted-foreground">
-            Free today. When paid setup opens, there is no subscription to us:
-            you pay once per tool and run it in accounts you own.
+            Copy everything and build with sample data for nothing. Pay once if
+            you want us to check it, or launch it. No subscription.
           </p>
         </header>
       </DevFeedback>
@@ -141,47 +128,31 @@ export default function PricingPage() {
               key={plan.name}
               className={cn(
                 "flex flex-col gap-6 rounded-2xl border bg-card p-6 text-card-foreground md:p-8",
-                plan.featured && "border-2 border-brand lg:-my-3 lg:py-11"
+                plan === LAUNCH && "border-2 border-brand"
               )}
             >
               <div className="flex flex-col gap-1">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-medium">{plan.name}</h2>
-                  {plan.soon ? (
-                    <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-medium text-background">
-                      Coming soon
-                    </span>
-                  ) : null}
-                </div>
-                <p className="font-display text-6xl">
-                  {plan.price}{" "}
-                  <span className="font-sans text-sm text-muted-foreground">
-                    {plan.note}
-                  </span>
-                </p>
-                <p className="text-sm text-muted-foreground">{plan.blurb}</p>
+                <h2 className="font-medium">{plan.name}</h2>
+                <p className="font-display text-6xl">{plan.price}</p>
+                <p className="text-sm text-muted-foreground">{plan.note}</p>
+                <p className="mt-2 text-pretty lg:min-h-12">{plan.blurb}</p>
               </div>
-              <Button
-                asChild
-                size="lg"
-                variant={plan.featured ? "default" : "outline"}
-              >
-                {plan.cta.href.startsWith("http") ? (
-                  <a href={plan.cta.href} target="_blank" rel="noreferrer">
-                    {plan.cta.label}
-                  </a>
-                ) : (
-                  <Link href={plan.cta.href}>{plan.cta.label}</Link>
-                )}
-              </Button>
+              {plan !== FREE ? (
+                <BookButton
+                  offer={plan as Offer}
+                  from="pricing"
+                  variant={plan === LAUNCH ? "default" : "outline"}
+                />
+              ) : (
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/components">See all components</Link>
+                </Button>
+              )}
               <ul className="flex list-none flex-col gap-2.5 p-0 text-sm">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex gap-2">
                     <Check
-                      className={cn(
-                        "mt-0.5 size-4 shrink-0",
-                        plan.featured ? "text-brand" : "text-muted-foreground"
-                      )}
+                      className="mt-0.5 size-4 shrink-0 text-brand"
                       aria-hidden="true"
                     />
                     {feature}
@@ -193,12 +164,31 @@ export default function PricingPage() {
         </div>
       </DevFeedback>
 
+      <DevFeedback name="Pricing.Steps">
+        <Section id="what-happens" title="What happens when you book">
+          <ol className="grid list-none gap-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(([name, detail], index) => (
+              <li key={name} className="flex flex-col gap-2">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-3xl text-brand"
+                >
+                  {index + 1}
+                </span>
+                <h3 className="font-semibold">{name}</h3>
+                <p className="text-pretty text-muted-foreground">{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      </DevFeedback>
+
       <DevFeedback name="Pricing.RunningCosts">
         <Section
           id="running-costs"
-          eyebrow="No surprises"
+          tone="paper"
           title="What it costs to run"
-          lede="Your tool runs in accounts you own, so you pay those services directly, not us. Estimates; check each provider's current prices."
+          lede="Your site runs in accounts you own, so you pay those services directly, not us. Estimates; check each provider's current prices."
         >
           <dl className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {COSTS.map(([term, detail]) => (
@@ -212,12 +202,7 @@ export default function PricingPage() {
       </DevFeedback>
 
       <DevFeedback name="Pricing.Faq">
-        <Section
-          id="faq"
-          tone="paper"
-          eyebrow="Questions"
-          title="Fair questions"
-        >
+        <Section id="faq" title="Fair questions">
           <Accordion type="single" collapsible className="max-w-3xl">
             {FAQ.map(([q, a]) => (
               <AccordionItem key={q} value={q}>
@@ -228,6 +213,15 @@ export default function PricingPage() {
               </AccordionItem>
             ))}
           </Accordion>
+          <div className="mt-12 flex flex-col items-start gap-4">
+            <p className="max-w-xl text-lg text-pretty">
+              Still not sure? Tell us what you are building and we will tell you
+              which one fits, even if it is the free one.
+            </p>
+            <BookButton from="pricing-faq" variant="outline">
+              Book a free call
+            </BookButton>
+          </div>
         </Section>
       </DevFeedback>
     </div>

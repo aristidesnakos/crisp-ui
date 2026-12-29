@@ -18,7 +18,15 @@ export const STAGES = [
   { id: "record", name: "Record", question: "Can I prove who did what?" },
 ] as const
 
-export type StageId = (typeof STAGES)[number]["id"]
+// The parts of a training or learning site. They are a kit, not a step in the
+// workflow story, so `meta.stage` is "site" and they are listed first.
+export const SITE_PARTS = {
+  id: "site",
+  name: "Learning site",
+  question: "What is a good training site made of?",
+} as const
+
+export type StageId = (typeof STAGES)[number]["id"] | typeof SITE_PARTS.id
 
 // Composites are items that span several stages (`meta.stageEnd` is set).
 // They are listed together, after the five stages.
@@ -39,6 +47,41 @@ export type StoryLinks = {
 // Keyed by docs page slug (content/docs/components/<slug>.mdx). The key order
 // is the order of the pages inside a stage and in the sidebar.
 export const STORY_MAP: Record<string, StoryLinks> = {
+  "site-header": {
+    stage: "site",
+    after: [],
+    leadsTo: ["onboarding-form", "lesson-sidebar"],
+  },
+  "onboarding-form": {
+    stage: "site",
+    after: ["site-header"],
+    leadsTo: ["lesson-sidebar"],
+  },
+  "lesson-sidebar": {
+    stage: "site",
+    after: ["onboarding-form"],
+    leadsTo: ["quiz"],
+  },
+  quiz: {
+    stage: "site",
+    after: ["lesson-sidebar"],
+    leadsTo: ["feedback-widget"],
+  },
+  "day-agenda": {
+    stage: "site",
+    after: ["lesson-sidebar"],
+    leadsTo: ["feedback-widget"],
+  },
+  "feedback-widget": {
+    stage: "site",
+    after: ["quiz", "day-agenda"],
+    leadsTo: ["learning-site"],
+  },
+  "learning-site": {
+    stage: "site",
+    after: ["feedback-widget"],
+    leadsTo: ["status-strip"],
+  },
   "status-strip": {
     stage: "see",
     after: [],
@@ -77,11 +120,6 @@ export const STORY_MAP: Record<string, StoryLinks> = {
   "notify-envelope": {
     stage: "confirm",
     after: ["confirm-send"],
-    leadsTo: ["audit-timeline"],
-  },
-  quiz: {
-    stage: "confirm",
-    after: ["confirm-send", "notify-envelope"],
     leadsTo: ["audit-timeline"],
   },
   "audit-timeline": {
@@ -131,7 +169,7 @@ export function pageSlug(item: TemplateItem): string | undefined {
 }
 
 const isStage = (id: unknown): id is StageId =>
-  STAGES.some((stage) => stage.id === id)
+  id === SITE_PARTS.id || STAGES.some((stage) => stage.id === id)
 
 /**
  * The docs pages behind a list of registry items, one per page. Several items
@@ -181,13 +219,13 @@ export function getStoryPages(
 }
 
 /**
- * Pages grouped by stage, then composites in "Whole screens". A stage with no
+ * The learning-site parts, pages grouped by stage, then composites in "Whole screens". A stage with no
  * page yet has an empty list (the tests fail on that; the nav leaves it out).
  */
 export function getStoryGroups(
   pages: StoryPage[] = getStoryPages()
 ): StoryGroup[] {
-  const groups: StoryGroup[] = STAGES.map((stage) => ({
+  const groups: StoryGroup[] = [SITE_PARTS, ...STAGES].map((stage) => ({
     ...stage,
     pages: pages.filter((page) => !page.composite && page.stage === stage.id),
   }))

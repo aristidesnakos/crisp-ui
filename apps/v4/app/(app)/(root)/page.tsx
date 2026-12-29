@@ -1,13 +1,22 @@
 import { type Metadata, type ResolvingMetadata } from "next"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 
 import { heroCopy, siteConfig } from "@/lib/config"
-import { SHOWCASE } from "@/lib/tools"
+import {
+  AGENT_LINE,
+  KIT_COMMAND,
+  KIT_PROMPT,
+  SITE_PARTS_LIST,
+} from "@/lib/parts"
+import { LAUNCH, REVIEW } from "@/lib/plans"
 import { DevFeedback } from "@/components/dev/dev-feedback"
-import { Eyebrow, Section } from "@/components/marketing/section"
-import { ShowcaseGrid } from "@/components/marketing/showcase-grid"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { CopyActions, CopyLine } from "@/components/marketing/copy-actions"
+import { GoingLive } from "@/components/marketing/going-live"
+import { LookProvider } from "@/components/marketing/look"
+import { partPrompt } from "@/components/marketing/part-tile"
+import { Section } from "@/components/marketing/section"
+import { SiteCards } from "@/components/marketing/site-cards"
+import { SiteInspector } from "@/components/marketing/site-inspector"
 
 const title = `${heroCopy.lead} ${heroCopy.emphasis}`
 const metadataTitle = `${siteConfig.name} - ${title}`
@@ -44,197 +53,133 @@ export async function generateMetadata(
   }
 }
 
-const STEPS = [
-  {
-    title: "Try it with sample data",
-    text: "Click through the tracker with sample data. Type what you track and watch it change to match. Nothing is sent or saved.",
-  },
-  {
-    title: "Describe your team",
-    text: "Answer four questions: who you track, what they must complete, who signs off and who else hears. We turn your answers into instructions your AI assistant follows.",
-  },
-  {
-    title: "Connect it to your own accounts",
-    text: "Your assistant swaps the demo server for your own sign-in and database, then runs the checks and shows you the results. The accounts are yours, and your people's records never pass through us.",
-  },
-]
-
-const BUILT_IN = [
-  [
-    "The count before every send",
-    "Nobody emails the whole company by accident.",
-  ],
-  [
-    "A reason on every sign-off",
-    "Decisions still explain themselves months later.",
-  ],
-  [
-    "A record your server writes",
-    "Every send, sign-off and failure is one entry, written by your server rather than the browser. The screen only displays it.",
-  ],
-  [
-    "No personal details in emails",
-    "First name and training name. Nothing else.",
-  ],
-  [
-    "Made for keyboards",
-    "Real buttons, labelled fields and proper tables. We have not yet tested with a screen reader, and contrast follows your theme, so check both before you rely on it.",
-  ],
-] as const
-
-function LandingHero() {
+async function LandingSite() {
+  const prompts = Object.fromEntries(
+    await Promise.all(
+      SITE_PARTS_LIST.map(
+        async ({ slug }) => [slug, await partPrompt(slug)] as const
+      )
+    )
+  )
   return (
-    <DevFeedback name="Landing.Hero">
-      <section className="px-4">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 pt-28 pb-20 text-center md:pt-40 md:pb-28">
-          <Eyebrow>{heroCopy.eyebrow}</Eyebrow>
-          <h1 className="font-display text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-            {heroCopy.lead} <em className="text-brand">{heroCopy.emphasis}</em>
+    <DevFeedback name="Landing.Site">
+      <section
+        id="site"
+        className="scroll-mt-16 bg-paper px-4 pt-12 pb-24 md:px-6 md:pt-16"
+      >
+        <div className="mx-auto w-full max-w-7xl">
+          <h1 className="max-w-4xl font-display text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl md:text-7xl">
+            {heroCopy.lead} {heroCopy.emphasis}
           </h1>
-          <p className="max-w-2xl text-lg text-pretty text-muted-foreground md:text-xl">
-            Start from a finished tracker for training, certificates and
-            sign-offs. Describe it in plain words and your AI assistant makes it
-            yours. The screens for sign-offs and a record of who did what come
-            ready; your assistant connects them to your own database.
+          <p className="mt-5 max-w-2xl text-lg text-pretty text-muted-foreground">
+            This is a working training site. Point at any part to see what it is
+            and copy it, or hand the whole site to your AI agent.
           </p>
-          <div className="mt-2 flex flex-wrap justify-center gap-3">
-            <Button size="lg" asChild>
-              <Link href="/tools/training-tracker">
-                Try the training tracker
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="#how-it-works">See how it works</Link>
-            </Button>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <CopyActions
+              size="lg"
+              item="the whole site"
+              promptLabel="Copy the whole site for AI"
+              prompt={KIT_PROMPT}
+              command={KIT_COMMAND}
+            />
           </div>
+          <p className="mt-4 mb-10 max-w-2xl text-sm text-pretty text-muted-foreground">
+            Free, and it runs on sample data. Adding real people?{" "}
+            <Link
+              href="/pricing"
+              className="text-foreground underline underline-offset-4"
+            >
+              We check it for {REVIEW.price}, or launch it for you for{" "}
+              {LAUNCH.price}
+            </Link>
+            .
+          </p>
+          <SiteInspector prompts={prompts} />
         </div>
       </section>
     </DevFeedback>
   )
 }
 
-function LandingShowcase() {
-  return (
-    <DevFeedback name="Landing.Showcase">
-      <Section
-        id="built-with"
-        space="roomy"
-        align="center"
-        className="pt-8 md:pt-12"
-        eyebrow="Built with Real Good Site"
-        title="Real sites, built from these parts"
-      >
-        <ShowcaseGrid items={SHOWCASE} />
-      </Section>
-    </DevFeedback>
-  )
-}
+const AGENT_FACTS = [
+  [
+    "A prompt with every part",
+    "“Copy for AI” gives your agent the install command, the exact props, the rules and the checks to run before it says it is done.",
+  ],
+  [
+    "Pages your agent can read",
+    "Add .md to any docs page for plain Markdown. Each part also has a JSON file with its full source.",
+  ],
+  [
+    "Code you own",
+    "The files land in your project, so your agent can read and change them. There is no package to work around.",
+  ],
+] as const
 
-function LandingHowItWorks() {
+function LandingAgents() {
   return (
-    <DevFeedback name="Landing.HowItWorks">
+    <DevFeedback name="Landing.Agents">
       <Section
-        id="how-it-works"
-        space="roomy"
-        tone="paper"
-        eyebrow="How it works"
-        title="From sample to yours in three steps"
-        lede="Off-the-shelf software fits someone else's process, and a developer takes months. Now you start from a finished tool and shape it in plain words."
+        id="agents"
+        wide
+        title="Made to hand to an agent"
+        lede="Claude Code, Cursor, Lovable or whichever you use. Paste one line and it can find everything here by itself."
       >
-        <ol className="grid list-none gap-12 p-0 md:grid-cols-3 md:gap-14">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-3">
-              <span className="font-display text-6xl leading-none text-brand">
-                {i + 1}
-              </span>
-              <h3 className="text-xl font-medium">{step.title}</h3>
-              <p className="text-pretty text-muted-foreground">{step.text}</p>
-            </li>
+        <div className="flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <code className="font-mono text-sm leading-relaxed break-words">
+            {AGENT_LINE}
+          </code>
+          <div className="shrink-0">
+            <CopyLine value={AGENT_LINE} />
+          </div>
+        </div>
+        <dl className="mt-12 grid gap-10 md:grid-cols-3">
+          {AGENT_FACTS.map(([term, detail]) => (
+            <div key={term} className="flex flex-col gap-1.5">
+              <dt className="font-semibold">{term}</dt>
+              <dd className="text-pretty text-muted-foreground">{detail}</dd>
+            </div>
           ))}
-        </ol>
+        </dl>
         <Link
-          href="/tools/training-tracker#make-it-yours"
-          className="mt-14 inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
+          href="/docs/ai"
+          className="mt-10 inline-block font-medium underline underline-offset-4"
         >
-          Answer the four questions now
-          <ArrowRight className="size-4" aria-hidden="true" />
+          Set up your agent
         </Link>
       </Section>
     </DevFeedback>
   )
 }
 
-function LandingAudit() {
+function LandingSites() {
   return (
-    <DevFeedback name="Landing.Audit">
+    <DevFeedback name="Landing.Sites">
       <Section
-        id="built-for-the-audit"
-        space="roomy"
-        eyebrow="Built for the day someone asks"
-        title="A record you can show when someone asks"
-        lede="Your people's records live in accounts you own. We never store them."
+        id="sites"
+        wide
+        tone="paper"
+        title="Seen on real sites"
+        lede="Two live sites, piece by piece: what each piece is for, and your own version to copy."
       >
-        <dl className="grid max-w-4xl gap-x-16 gap-y-10 sm:grid-cols-2">
-          {BUILT_IN.map(([name, text]) => (
-            <div key={name} className="flex flex-col gap-1.5">
-              <dt className="font-display text-2xl leading-tight">{name}</dt>
-              <dd className="text-pretty text-muted-foreground">{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-14 max-w-2xl text-sm text-pretty text-muted-foreground">
-          Who gets access, how long you keep records and what your policies
-          require stay yours to decide. Real Good Site makes your rules easy to
-          follow. It does not make you compliant on its own, and we will never
-          claim it does. The screens are ours; the server side is built in your
-          own accounts, so read what your assistant built before you invite your
-          team.
-        </p>
+        <SiteCards />
       </Section>
-    </DevFeedback>
-  )
-}
-
-function LandingFinalCta() {
-  return (
-    <DevFeedback name="Landing.FinalCta">
-      <section className="bg-paper px-4 py-28 md:py-40">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 text-center">
-          <h2 className="font-display text-5xl leading-[1] tracking-tight text-balance md:text-6xl">
-            The tool your team needs is{" "}
-            <em className="text-brand">closer than you think.</em>
-          </h2>
-          <p className="text-lg text-pretty text-muted-foreground">
-            Free to try with sample data. The building blocks are open source.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <Button size="lg" asChild>
-              <Link href="/tools/training-tracker">
-                Try the training tracker
-              </Link>
-            </Button>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
-            >
-              See pricing
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
     </DevFeedback>
   )
 }
 
 export default function IndexPage() {
   return (
-    <div className="flex flex-1 flex-col">
-      <LandingHero />
-      <LandingShowcase />
-      <LandingHowItWorks />
-      <LandingAudit />
-      <LandingFinalCta />
-    </div>
+    <LookProvider>
+      <div className="flex flex-1 flex-col">
+        <LandingSite />
+        <LandingAgents />
+        <LandingSites />
+        <div className="mx-auto w-full max-w-7xl px-4 py-20 md:px-6 md:py-28">
+          <GoingLive from="home" />
+        </div>
+      </div>
+    </LookProvider>
   )
 }

@@ -8,6 +8,7 @@ import {
   getStoryOrder,
   getStoryPages,
   pageSlug,
+  SITE_PARTS,
   STAGES,
   STORY_MAP,
   type TemplateItem,
@@ -217,8 +218,9 @@ describe("navigation", () => {
     ])
   })
 
-  it("has one group per stage, then Whole screens", () => {
+  it("has the learning-site parts, one group per stage, then Whole screens", () => {
     expect(patternGroups.map((g) => g.name)).toEqual([
+      SITE_PARTS.name,
       ...STAGES.map((s) => s.name),
       "Whole screens",
     ])

@@ -52,5 +52,29 @@ export const ExamplesIndex: Record<string, Record<string, any>> = {
       name: "calibration-desk-demo",
       filePath: "examples/radix/calibration-desk-demo.tsx",
     },
+    "site-header-demo": {
+      name: "site-header-demo",
+      filePath: "examples/radix/site-header-demo.tsx",
+    },
+    "lesson-sidebar-demo": {
+      name: "lesson-sidebar-demo",
+      filePath: "examples/radix/lesson-sidebar-demo.tsx",
+    },
+    "onboarding-form-demo": {
+      name: "onboarding-form-demo",
+      filePath: "examples/radix/onboarding-form-demo.tsx",
+    },
+    "feedback-widget-demo": {
+      name: "feedback-widget-demo",
+      filePath: "examples/radix/feedback-widget-demo.tsx",
+    },
+    "day-agenda-demo": {
+      name: "day-agenda-demo",
+      filePath: "examples/radix/day-agenda-demo.tsx",
+    },
+    "learning-site-demo": {
+      name: "learning-site-demo",
+      filePath: "examples/radix/learning-site-demo.tsx",
+    },
   },
 }

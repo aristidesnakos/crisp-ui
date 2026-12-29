@@ -408,7 +408,7 @@
         "utilities"
       ],
       "meta": {
-        "stage": "confirm",
+        "stage": "site",
         "recipe": "https://realgood.site/docs/components/quiz.md"
       },
       "docs": "Pure helpers for a quiz: grade a pick, tally a set of picks, build an empty pick list, and check that your questions are well formed (checkQuestions).\nRead the installed file before using it; use only the props it exports.\nDocs: https://realgood.site/docs/components/quiz.md\nVerify: run your typechecker, and run checkQuestions in a test against your own questions.",
@@ -429,7 +429,7 @@
         "education"
       ],
       "meta": {
-        "stage": "confirm",
+        "stage": "site",
         "recipe": "https://realgood.site/docs/components/quiz.md"
       },
       "docs": "A set of questions answered by tapping: instant right or wrong, the right option revealed, one attempt each, then a score and Try again. Also exports QuizCard for a single controlled question.\nRead the installed file before using it; use only the props it exports.\nThe wording (\"Correct\", \"Not quite. The answer is B.\", \"N of M correct\", \"Try again\") is fixed; copy the file to change it. No persistence, timer or shuffling.\nDocs: https://realgood.site/docs/components/quiz.md\nVerify: run your typechecker.",
@@ -444,6 +444,175 @@
         {
           "path": "apps/v4/registry/crisp/ui/quiz.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site header",
+      "description": "Brand, links and one action that is always visible. Folds into a menu when the header itself is narrow.",
+      "categories": [
+        "marketing",
+        "navigation"
+      ],
+      "meta": {
+        "stage": "site",
+        "recipe": "https://realgood.site/docs/components/site-header.md"
+      },
+      "docs": "A header for a public or training site. Pass your router's link as linkComponent.\nRead the installed file before using it; use only the props it exports.\nIt folds by its own width (container query), so it needs Tailwind v4.\nDocs: https://realgood.site/docs/components/site-header.md\nVerify: run your typechecker.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "apps/v4/registry/crisp/ui/site-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-form",
+      "type": "registry:ui",
+      "title": "Onboarding form",
+      "description": "One question at a time, with a progress bar, a way back and a clear message when an answer is missing.",
+      "categories": [
+        "education",
+        "forms"
+      ],
+      "meta": {
+        "stage": "site",
+        "recipe": "https://realgood.site/docs/components/onboarding-form.md"
+      },
+      "docs": "A first-visit form from a list of steps: pick one, pick many, text or email.\nRead the installed file before using it; use only the props it exports.\nAnswers stay in memory until onComplete; return a promise and the button waits. Check them again on your server with answerProblems.\nDocs: https://realgood.site/docs/components/onboarding-form.md\nVerify: run your typechecker.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "apps/v4/registry/crisp/ui/onboarding-form.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/v4/registry/crisp/lib/onboarding.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "lesson-sidebar",
+      "type": "registry:ui",
+      "title": "Lesson sidebar",
+      "description": "A course outline with overall progress and the state of every lesson: done, open or locked.",
+      "categories": [
+        "education",
+        "navigation"
+      ],
+      "meta": {
+        "stage": "site",
+        "recipe": "https://realgood.site/docs/components/lesson-sidebar.md"
+      },
+      "docs": "A course outline. You own `done` and `current`; the sidebar only shows them.\nRead the installed file before using it; use only the props it exports.\nA lock is a picture, not access control: enforce it on your server.\nDocs: https://realgood.site/docs/components/lesson-sidebar.md\nVerify: run your typechecker.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "apps/v4/registry/crisp/ui/lesson-sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/v4/registry/crisp/lib/lessons.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "day-agenda",
+      "type": "registry:ui",
+      "title": "Day agenda",
+      "description": "What is happening day by day, for everyone or one person. Cancelled events stay in the list, struck through.",
+      "categories": [
+        "education",
+        "calendar"
+      ],
+      "meta": {
+        "stage": "site",
+        "recipe": "https://realgood.site/docs/components/day-agenda.md"
+      },
+      "docs": "A read-only list of events grouped by day, with a filter per person.\nRead the installed file before using it; use only the props it exports.\nDates are calendar days (YYYY-MM-DD) and times are HH:MM strings; convert from your time zone first.\nDocs: https://realgood.site/docs/components/day-agenda.md\nVerify: run your typechecker.",
+      "files": [
+        {
+          "path": "apps/v4/registry/crisp/ui/day-agenda.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/v4/registry/crisp/lib/agenda.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "feedback-widget",
+      "type": "registry:ui",
+      "title": "Feedback widget",
+      "description": "A score from 1 to 5 and an optional note, as a button that opens a small panel or placed in the page.",
+      "categories": [
+        "education",
+        "feedback"
+      ],
+      "meta": {
+        "stage": "site",
+        "recipe": "https://realgood.site/docs/components/feedback-widget.md"
+      },
+      "docs": "FeedbackWidget is a button with a panel; FeedbackForm is the same form inside a page.\nRead the installed file before using it; use only the props it exports.\nNothing is stored. Send { score, message } to your backend in onSend; if it rejects, the person can try again.\nDocs: https://realgood.site/docs/components/feedback-widget.md\nVerify: run your typechecker.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "apps/v4/registry/crisp/ui/feedback-widget.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "learning-site",
+      "type": "registry:block",
+      "title": "Learning site",
+      "description": "A whole training site on one screen: header, course outline, first-visit form, lesson with quiz, agenda and feedback.",
+      "categories": [
+        "education",
+        "marketing"
+      ],
+      "meta": {
+        "stage": "site",
+        "recipe": "https://realgood.site/docs/components/learning-site.md"
+      },
+      "docs": "The six learning-site parts wired together: finishing a quiz ticks off the lesson and offers the next one.\nRead the installed file before using it; use only the props it exports.\nState is in memory. Save it in onLessonDone, onOnboarded and onFeedback. Use `hide` to leave parts out.\nDocs: https://realgood.site/docs/components/learning-site.md\nVerify: run your typechecker.",
+      "registryDependencies": [
+        "button",
+        "aristidesnakos/crisp-ui/site-header",
+        "aristidesnakos/crisp-ui/lesson-sidebar",
+        "aristidesnakos/crisp-ui/onboarding-form",
+        "aristidesnakos/crisp-ui/quiz",
+        "aristidesnakos/crisp-ui/day-agenda",
+        "aristidesnakos/crisp-ui/feedback-widget"
+      ],
+      "files": [
+        {
+          "path": "apps/v4/registry/crisp/blocks/learning-site.tsx",
+          "type": "registry:component"
         }
       ]
     }

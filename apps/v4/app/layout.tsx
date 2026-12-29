@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Analytics } from "@vercel/analytics/next"
 import { cn } from "cn"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 
@@ -26,11 +27,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   description: siteConfig.description,
   keywords: [
+    "training site components",
+    "quiz component",
+    "onboarding form",
+    "lesson sidebar",
+    "feedback widget",
     "training tracker",
-    "training records",
-    "certificates",
-    "calibration",
-    "building blocks",
     "shadcn",
   ],
   openGraph: {
@@ -110,6 +112,7 @@ export default function RootLayout({
             <TailwindIndicator />
           </ActiveThemeProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
