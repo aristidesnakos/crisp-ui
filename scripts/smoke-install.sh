@@ -44,7 +44,7 @@ npx --yes shadcn@latest view "${URLS[@]}" >"$VIEW_FILE"
 ORIGIN="$ORIGIN" EXPECTED="$ITEMS" node -e '
 const items = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
 const origin = process.env.ORIGIN
-const stages = ["see", "decide", "act", "confirm", "record"]
+const stages = ["see", "decide", "act", "confirm", "record", "site"]
 const problems = []
 const expected = process.env.EXPECTED.split(" ")
 for (const name of expected) {

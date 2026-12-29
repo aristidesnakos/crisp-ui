@@ -2,6 +2,13 @@
   "title": "Components",
   "pages": [
     "index",
+    "site-header",
+    "onboarding-form",
+    "lesson-sidebar",
+    "quiz",
+    "day-agenda",
+    "feedback-widget",
+    "learning-site",
     "status-strip",
     "data-table",
     "recipient-roster",
@@ -10,7 +17,6 @@
     "approval-step",
     "confirm-send",
     "notify-envelope",
-    "quiz",
     "audit-timeline",
     "status-notify",
     "calibration-desk"

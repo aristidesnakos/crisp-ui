@@ -454,3 +454,68 @@
     @apply rounded-xl border-none bg-clip-padding shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800;
   }
 }
+
+/* Looks for the live parts on the marketing pages: the same components under
+   another theme, to show that they follow whatever tokens a project has. Only
+   shadcn tokens are set, exactly as a consumer's theme would. */
+[data-look] {
+  color: var(--foreground);
+}
+
+[data-look="house"] {
+  --primary: var(--brand);
+  --primary-foreground: oklch(1 0 0);
+  --ring: var(--brand);
+  --chart-1: oklch(0.6 0.14 42);
+  --chart-2: oklch(0.58 0.09 200);
+  --radius: 0.625rem;
+}
+
+[data-look="michikanji"] {
+  --primary: #1b365d;
+  --primary-foreground: #ffffff;
+  --foreground: #1c2430;
+  --card-foreground: #1c2430;
+  --popover-foreground: #1c2430;
+  --background: #ffffff;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #eaf0f3;
+  --accent: #eaf0f3;
+  --muted-foreground: #40617a;
+  --border: #c9d8df;
+  --input: #c9d8df;
+  --ring: #1b365d;
+  --chart-1: #c4472a;
+  --chart-2: #3c7a9c;
+  --radius: 0.5rem;
+}
+
+[data-look="setian"] {
+  --primary: #2f6b38;
+  --primary-foreground: #ffffff;
+  --foreground: #14181f;
+  --card-foreground: #14181f;
+  --popover-foreground: #14181f;
+  --background: #ffffff;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #edf3ec;
+  --accent: #edf3ec;
+  --muted-foreground: #566059;
+  --border: #e2e4dc;
+  --input: #d5d9ce;
+  --ring: #2f6b38;
+  --chart-1: #b87514;
+  --chart-2: #2f6fb8;
+  --radius: 0.875rem;
+}
+
+.dark [data-look="house"] {
+  --primary-foreground: oklch(0.2 0.02 60);
+}
+
+.dark [data-look="michikanji"],
+.dark [data-look="setian"] {
+  color-scheme: light;
+}

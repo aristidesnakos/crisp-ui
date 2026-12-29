@@ -29,6 +29,7 @@ export function Section({
   tone = "plain",
   align = "start",
   space = "default",
+  wide = false,
   className,
   children,
 }: {
@@ -40,6 +41,8 @@ export function Section({
   align?: "start" | "center"
   /** "roomy" gives the calmer, taller rhythm the landing uses. */
   space?: "default" | "roomy"
+  /** Lines up with the wall of live parts. */
+  wide?: boolean
   className?: string
   children?: React.ReactNode
 }) {
@@ -54,7 +57,12 @@ export function Section({
         className
       )}
     >
-      <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
+      <div
+        className={cn(
+          "mx-auto w-full px-4 md:px-6",
+          wide ? "max-w-7xl" : "max-w-6xl"
+        )}
+      >
         {eyebrow || title || lede ? (
           <header
             className={cn(

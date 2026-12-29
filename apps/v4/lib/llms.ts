@@ -98,7 +98,7 @@ export function buildLlmsTxt({
     "",
     `> ${oneLine(summary)}`,
     "",
-    `${name} makes finished tools for whoever keeps the spreadsheet, such as a training tracker. These docs cover its building blocks, the UI parts those tools are made of, such as a status headline, who gets notified, confirm-then-send, and an unsaved-changes bar. They are a shadcn registry: the source is installed into your project and you own it. There is no package to depend on.`,
+    `${name} is a set of parts for sites that teach, onboard and check what people know (site header, onboarding form, lesson sidebar, quiz, day agenda, feedback widget, and learning-site, which wires them together), and for the screens that track it, such as a status headline, confirm-then-send, and an audit timeline. They are a shadcn registry: the source is installed into your project and you own it. There is no package to depend on.`,
     "",
     "## For coding agents",
     "",

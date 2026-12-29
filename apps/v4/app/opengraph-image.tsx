@@ -100,7 +100,9 @@ export default function Image() {
               textAlign: "center",
             }}
           >
-            <div>{heroCopy.lead}</div>
+            <div style={{ maxWidth: 780, textAlign: "center" }}>
+              {heroCopy.lead}
+            </div>
             <div style={{ fontStyle: "italic", color: color.brand }}>
               {heroCopy.emphasis}
             </div>

@@ -1,0 +1,128 @@
+---
+title: Site header
+description: Brand, links and one action that is always visible. It folds into a menu when the header itself is narrow.
+---
+
+<ComponentPreview styleName="radix-nova" name="site-header-demo" />
+
+Use it at the top of a public or training site. It keeps the one thing you want people to do in view at every size, and puts everything else behind it.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://realgood.site/r/site-header.json
+```
+
+This also adds the shadcn `button` and installs `lucide-react`.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/crisp/ui/site-header.tsx"
+  title="components/ui/site-header.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import Link from "next/link"
+
+import { Button } from "@/components/ui/button"
+import { SiteHeader } from "@/components/ui/site-header"
+
+export function Header() {
+  return (
+    <SiteHeader
+      brand={<Link href="/">Harbour Kitchen</Link>}
+      links={[
+        { label: "Lessons", href: "/lessons", current: true },
+        { label: "Help", href: "/help" },
+      ]}
+      action={<Button size="sm">Start lesson 1</Button>}
+      linkComponent={Link}
+    />
+  )
+}
+```
+
+## Notes
+
+- **It folds by its own width.** The breakpoint is a container query, so the header also works inside a column or a preview. This needs Tailwind v4.
+- **One action.** `action` stays visible when the links fold away. Keep it to one button.
+- **`current`.** Sets `aria-current="page"` and an underline, so the page is marked by more than colour.
+- **Keyboard.** Escape closes the menu and returns focus to the menu button.
+
+## What it does not do
+
+- **No dropdown menus.** Links are one level deep.
+- **It does not know your route.** You set `current`.
+- **It is not sticky.** Add `sticky top-0 z-40` with `className` if you want that.
+
+## Props
+
+| Prop            | Type               | Description                            |
+| --------------- | ------------------ | -------------------------------------- |
+| `brand`         | `ReactNode`        | Logo or name. Required.                |
+| `links`         | `SiteHeaderLink[]` | `{ label, href, current? }`. Required. |
+| `action`        | `ReactNode`        | The one button that stays visible.     |
+| `linkComponent` | `ElementType`      | Your router's link. Default `"a"`.     |
+
+## Agent prompt
+
+Paste this into your coding agent (Claude Code, Cursor, Codex or similar) in your project. Replace the bracketed parts with your own.
+
+```text
+Goal: add a site header with my logo, [3 to 5 links] and one main action.
+
+Install: npx shadcn@latest add https://realgood.site/r/site-header.json
+Read the installed files (components/ui/site-header.tsx) before writing any code. Do not guess props.
+
+Contract:
+<SiteHeader brand links={{ label, href, current? }[]} action? linkComponent? />  // also takes header props
+
+Wiring rule: pass my router's link as linkComponent and set `current` from the current route. Keep one action.
+
+States to handle: wide (links in a row), narrow (menu button), menu open, current page.
+
+Acceptance checks (run them and show me the output):
+1. Typecheck and lint pass.
+2. Below about 670px of header width the links are behind a menu button and the action is still visible.
+3. Escape closes the menu and focus returns to the button.
+
+UI only: it does not handle routing or sign-in. No new dependencies or abstractions beyond this. If something is unclear, ask me.
+```
+
+## Examples by sector
+
+Example data only, to show the wording. These are not claims about any real organisation.
+
+- **Education.** A course site: Lessons, Timetable, Help, and a Continue button.
+- **Manufacturing.** A site induction page: Induction, Site map, Contacts, and Start induction.
+- **Engineering.** A standards handbook: Rules, Templates, Changes, and Search.
+- **Health.** Staff training: Modules, Rota, Help, and Resume module.
+
+## Next
+
+Comes after: none, this is where a screen starts. Leads to: [`onboarding-form`](/docs/components/onboarding-form), [`lesson-sidebar`](/docs/components/lesson-sidebar).

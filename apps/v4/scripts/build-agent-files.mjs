@@ -53,6 +53,9 @@ export const STAGES = [
   { id: "confirm", name: "Confirm", question: "Did it work, who knows?" },
   { id: "record", name: "Record", question: "Can I prove who did what?" },
 ]
+// Parts of a training site carry `meta.stage: "site"`: a kit, not a story stage.
+// They sort before the stages.
+const SITE_STAGE = "site"
 const stageIndex = (id) => STAGES.findIndex((s) => s.id === id)
 
 /** Items from the template, origin baked in, validated, in story order. */
@@ -62,9 +65,9 @@ export function loadItems(templateText, origin = PRODUCTION_ORIGIN) {
   )
   const items = template.items.map((item) => {
     const stage = item.meta?.stage
-    if (stageIndex(stage) === -1) {
+    if (stage !== SITE_STAGE && stageIndex(stage) === -1) {
       throw new Error(
-        `${item.name}: meta.stage must be one of ${STAGES.map((s) => s.id).join(", ")} (got ${JSON.stringify(stage)})`
+        `${item.name}: meta.stage must be one of ${[SITE_STAGE, ...STAGES.map((s) => s.id)].join(", ")} (got ${JSON.stringify(stage)})`
       )
     }
     if (!item.description) throw new Error(`${item.name}: missing description`)
@@ -91,8 +94,8 @@ const GENERATED =
 export function renderSkill(items, origin = PRODUCTION_ORIGIN) {
   const names = items.map((i) => i.name)
   const description =
-    `Install and use the Real Good Site building blocks, the UI parts its finished tools are made of, published as a shadcn registry (${names.join(", ")}). ` +
-    "Use when building an admin or internal-tool screen that shows how a job is going, lets a person choose who is notified and sends a message, " +
+    `Install and use the Real Good Site parts, published as a shadcn registry (${names.join(", ")}). ` +
+    "Use when building a training, course or onboarding site (header, lesson sidebar, onboarding form, quiz, agenda, feedback), an admin or internal-tool screen that shows how a job is going, lets a person choose who is notified and sends a message, " +
     "or when the user mentions Real Good Site, realgood.site or crisp-ui. UI only: it does not provide a backend and does not make anything compliant."
   const example = items.find((i) => i.name === "status-notify") ?? items[0]
 
@@ -117,7 +120,7 @@ ${GENERATED}
 
 # Real Good Site
 
-Real Good Site makes finished tools for whoever keeps the spreadsheet. These are its building blocks, the UI parts those tools are made of, published as a shadcn registry. You install the source into the project with the stock \`shadcn\` CLI and then own it; there is no package to upgrade. It is UI only.
+Real Good Site is a set of parts for sites that teach, onboard and check what people know, and for the tools that track it. They are published as a shadcn registry. You install the source into the project with the stock \`shadcn\` CLI and then own it; there is no package to upgrade. It is UI only.
 
 ## Install
 
@@ -148,6 +151,11 @@ Pick items in this order. It is a recommended path for a workflow screen, not a 
 | Stage | Question | Items |
 | --- | --- | --- |
 ${storyRows.join("\n")}
+
+A training, course or onboarding site is made of the \`site\` items instead: ${items
+    .filter((i) => i.stage === SITE_STAGE)
+    .map((i) => `\`${i.name}\``)
+    .join(", ")}. \`learning-site\` installs them wired together.
 
 ## Items
 
@@ -183,11 +191,11 @@ export function renderSnippet(items, origin = PRODUCTION_ORIGIN) {
 
 ## Real Good Site
 
-Real Good Site makes finished tools for whoever keeps the spreadsheet. Its building blocks, the UI parts those tools are made of, are published as a shadcn registry. UI only. Index for agents: ${origin}/llms.txt
+Real Good Site is a set of parts for sites that teach, onboard and check what people know, and for the tools that track it. They are published as a shadcn registry. UI only. Index for agents: ${origin}/llms.txt
 
 Install: \`npx shadcn@latest add ${origin}/r/<item>.json\`, for example \`npx shadcn@latest add ${example.installUrl}\`. Docs for an item: \`${origin}/docs/components/<item>.md\`.
 
-Story order: See, Decide, Act, Confirm, Record. Items:
+Story order: See, Decide, Act, Confirm, Record. Items marked "site" are the parts of a training site. Items:
 
 ${list.join("\n")}
 

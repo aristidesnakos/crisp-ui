@@ -1,0 +1,155 @@
+---
+title: Lesson sidebar
+description: A course outline with overall progress and the state of every lesson, done, open or locked.
+---
+
+<ComponentPreview styleName="radix-nova" name="lesson-sidebar-demo" />
+
+Use it beside a lesson. It answers three questions at a glance: how far am I, where am I, and what is next.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://realgood.site/r/lesson-sidebar.json
+```
+
+This also adds the `lessons` helpers and installs `lucide-react`.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/crisp/ui/lesson-sidebar.tsx"
+  title="components/ui/lesson-sidebar.tsx"
+/>
+
+<ComponentSource src="registry/crisp/lib/lessons.ts" title="lib/lessons.ts" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import Link from "next/link"
+
+import { LessonSidebar } from "@/components/ui/lesson-sidebar"
+
+export function Outline({ done, lessonId }) {
+  return (
+    <LessonSidebar
+      title="New starter course"
+      sections={[
+        {
+          id: "day-one",
+          title: "Day one",
+          lessons: [
+            {
+              id: "hands",
+              title: "Washing your hands",
+              href: "/hands",
+              minutes: 3,
+            },
+            { id: "sign-off", title: "Sign-off", locked: true },
+          ],
+        },
+      ]}
+      done={done}
+      current={lessonId}
+      linkComponent={Link}
+    />
+  )
+}
+```
+
+## Notes
+
+- **You own the state.** Pass `done` and `current`; the sidebar only draws them.
+- **Links or buttons.** A lesson with an `href` is a link. Without one it is a button that calls `onSelect`.
+- **`nextLesson`** in `lessons` finds the lesson to offer after this one: the next that is neither done nor locked.
+- **State is in words too.** "Done" and "Locked" are read out, not only drawn.
+
+## What it does not do
+
+- **A lock is a picture.** It does not stop anyone opening the address. Check access on your server.
+- **It does not save progress.** Keep `done` in your own database.
+- **It does not collapse sections.** Long courses scroll.
+
+## Props
+
+| Prop            | Type                       | Description                         |
+| --------------- | -------------------------- | ----------------------------------- |
+| `title`         | `string`                   | The course name. Required.          |
+| `sections`      | `LessonSection[]`          | `{ id, title, lessons }`. Required. |
+| `done`          | `string[]`                 | Ids of finished lessons. Required.  |
+| `current`       | `string`                   | Id of the open lesson.              |
+| `onSelect`      | `(lesson: Lesson) => void` | For lessons without an `href`.      |
+| `linkComponent` | `ElementType`              | Your router's link. Default `"a"`.  |
+
+### Lesson
+
+| Field     | Type      | Description                          |
+| --------- | --------- | ------------------------------------ |
+| `id`      | `string`  | Unique in the course.                |
+| `title`   | `string`  | The lesson name.                     |
+| `href`    | `string`  | Where it lives.                      |
+| `minutes` | `number`  | Shown as "5 min".                    |
+| `locked`  | `boolean` | Shown with a lock and not clickable. |
+
+## Agent prompt
+
+Paste this into your coding agent (Claude Code, Cursor, Codex or similar) in your project. Replace the bracketed parts with your own.
+
+```text
+Goal: add a course outline beside my lessons that shows progress and what is locked.
+
+Install: npx shadcn@latest add https://realgood.site/r/lesson-sidebar.json
+Read the installed files (components/ui/lesson-sidebar.tsx, lib/lessons.ts) before writing any code. Do not guess props.
+
+Contract:
+<LessonSidebar title sections={LessonSection[]} done={string[]} current? onSelect? linkComponent? />
+LessonSection = { id, title, lessons: { id, title, href?, minutes?, locked? }[] }
+
+Wiring rule: load `done` from my database for the signed-in person. Set `current` from the route. Enforce locked lessons on the server as well.
+
+States to handle: nothing done, some done, all done, current, locked.
+
+Acceptance checks (run them and show me the output):
+1. Typecheck and lint pass.
+2. The count and the bar match `done`.
+3. A locked lesson does nothing when clicked, and its address is refused by my server.
+4. nextLesson returns null when every open lesson is done.
+
+UI only: it does not save progress or control access. No new dependencies or abstractions beyond this. If something is unclear, ask me.
+```
+
+## Examples by sector
+
+Example data only, to show the wording. These are not claims about any real organisation.
+
+- **Education.** A language course in weekly units, with later weeks locked.
+- **Manufacturing.** An induction by day: site rules, then the line, then a supervised shift.
+- **Engineering.** A drawing standards course: naming, revisions, release.
+- **Health.** Annual refreshers for staff, grouped by topic.
+
+## Next
+
+Comes after: [`onboarding-form`](/docs/components/onboarding-form). Leads to: [`quiz`](/docs/components/quiz).

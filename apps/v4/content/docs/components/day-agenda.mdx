@@ -1,0 +1,161 @@
+---
+title: Day agenda
+description: What is happening day by day, for everyone or one person. Cancelled events stay in the list, struck through.
+---
+
+<ComponentPreview styleName="radix-nova" name="day-agenda-demo" />
+
+Use it when a group shares a calendar but each person only cares about their part: siblings at a school, a shift team, a training cohort.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://realgood.site/r/day-agenda.json
+```
+
+This also adds the `agenda` helpers. It has no npm dependencies.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/crisp/ui/day-agenda.tsx"
+  title="components/ui/day-agenda.tsx"
+/>
+
+<ComponentSource src="registry/crisp/lib/agenda.ts" title="lib/agenda.ts" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DayAgenda } from "@/components/ui/day-agenda"
+
+export function Week() {
+  return (
+    <DayAgenda
+      label="Training this week"
+      today="2026-10-07"
+      people={[
+        { id: "ana", name: "Ana" },
+        { id: "tom", name: "Tom" },
+      ]}
+      events={[
+        {
+          id: "1",
+          date: "2026-10-07",
+          start: "08:00",
+          end: "08:30",
+          title: "Kitchen walk-round",
+          place: "Back entrance",
+        },
+        {
+          id: "2",
+          date: "2026-10-07",
+          start: "14:15",
+          title: "Allergen practice",
+          people: ["ana"],
+          cancelled: true,
+        },
+      ]}
+    />
+  )
+}
+```
+
+## Notes
+
+- **Cancelled events stay.** Removing one leaves people wondering. It is struck through and says "Cancelled".
+- **Dates are calendar days.** `date` is `YYYY-MM-DD` and times are `HH:MM`, already in the reader's time zone. Nothing shifts by a day.
+- **No `people` means everyone.** Such an event shows under every filter.
+- **Colours** come from `--chart-1` to `--chart-5`, and the name is always written beside the dot.
+
+## What it does not do
+
+- **It does not convert time zones.** Do that before you pass events in.
+- **It is read-only.** No adding, dragging or editing.
+- **It does not work out today.** Pass `today`, so server and browser agree.
+
+## Props
+
+| Prop     | Type             | Description                                     |
+| -------- | ---------------- | ----------------------------------------------- |
+| `label`  | `string`         | Names the section for screen readers. Required. |
+| `events` | `AgendaEvent[]`  | In any order. Required.                         |
+| `people` | `AgendaPerson[]` | Two or more adds the filter.                    |
+| `today`  | `string`         | `YYYY-MM-DD`. Marks that day.                   |
+| `locale` | `string`         | For day names. Default `"en-GB"`.               |
+| `empty`  | `ReactNode`      | Shown when there is nothing.                    |
+
+### AgendaEvent
+
+| Field       | Type       | Description                  |
+| ----------- | ---------- | ---------------------------- |
+| `id`        | `string`   | Unique.                      |
+| `date`      | `string`   | `YYYY-MM-DD`.                |
+| `start`     | `string`   | `HH:MM`.                     |
+| `end`       | `string`   | `HH:MM`.                     |
+| `title`     | `string`   | What it is.                  |
+| `place`     | `string`   | Where it is.                 |
+| `people`    | `string[]` | Ids of who it is for.        |
+| `cancelled` | `boolean`  | Struck through and labelled. |
+
+## Agent prompt
+
+Paste this into your coding agent (Claude Code, Cursor, Codex or similar) in your project. Replace the bracketed parts with your own.
+
+```text
+Goal: show the week ahead for [my group], with a filter per person.
+
+Install: npx shadcn@latest add https://realgood.site/r/day-agenda.json
+Read the installed files (components/ui/day-agenda.tsx, lib/agenda.ts) before writing any code. Do not guess props.
+
+Contract:
+<DayAgenda label events={AgendaEvent[]} people? today? locale? empty? />
+AgendaEvent = { id, date: "YYYY-MM-DD", start: "HH:MM", end?, title, place?, people?: string[], cancelled? }
+
+Wiring rule: convert each event to the reader's time zone on the server, then pass plain date and time strings. Keep cancelled events with cancelled: true. Send only events this person may see.
+
+States to handle: several days, one person picked, cancelled event, nothing planned.
+
+Acceptance checks (run them and show me the output):
+1. Typecheck and lint pass.
+2. Picking a person hides events for others and keeps events for everyone.
+3. A cancelled event is still listed and says Cancelled.
+4. An event at 23:30 stays on its own day.
+
+UI only: it does not sync calendars or control who sees what. No new dependencies or abstractions beyond this. If something is unclear, ask me.
+```
+
+## Examples by sector
+
+Example data only, to show the wording. These are not claims about any real organisation.
+
+- **Education.** One calendar per child: practices, exams and a cancelled tutorial.
+- **Manufacturing.** Training sessions per shift, with the room and the trainer.
+- **Engineering.** Design reviews for the week, per engineer.
+- **Health.** Staff training slots per ward. No patient data.
+
+## Next
+
+Comes after: [`lesson-sidebar`](/docs/components/lesson-sidebar). Leads to: [`feedback-widget`](/docs/components/feedback-widget).

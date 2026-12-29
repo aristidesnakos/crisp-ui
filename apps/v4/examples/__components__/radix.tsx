@@ -101,4 +101,28 @@ export const Components: Record<string, any> = {
       ) || "calibration-desk-demo"
     return { default: mod.default || mod[exportName] }
   }),
+  "site-header-demo": React.lazy(async () => {
+    const mod = await import("@/examples/radix/site-header-demo")
+    return { default: mod.default }
+  }),
+  "lesson-sidebar-demo": React.lazy(async () => {
+    const mod = await import("@/examples/radix/lesson-sidebar-demo")
+    return { default: mod.default }
+  }),
+  "onboarding-form-demo": React.lazy(async () => {
+    const mod = await import("@/examples/radix/onboarding-form-demo")
+    return { default: mod.default }
+  }),
+  "feedback-widget-demo": React.lazy(async () => {
+    const mod = await import("@/examples/radix/feedback-widget-demo")
+    return { default: mod.default }
+  }),
+  "day-agenda-demo": React.lazy(async () => {
+    const mod = await import("@/examples/radix/day-agenda-demo")
+    return { default: mod.default }
+  }),
+  "learning-site-demo": React.lazy(async () => {
+    const mod = await import("@/examples/radix/learning-site-demo")
+    return { default: mod.default }
+  }),
 }

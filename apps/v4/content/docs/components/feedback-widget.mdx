@@ -1,0 +1,130 @@
+---
+title: Feedback widget
+description: A score from 1 to 5 and an optional note, as a button that opens a small panel or placed in the page.
+---
+
+<ComponentPreview styleName="radix-nova" name="feedback-widget-demo" />
+
+Use it at the end of a lesson or in the corner of every page. The first ask is one tap; the note only appears after a score.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://realgood.site/r/feedback-widget.json
+```
+
+This also adds the shadcn `button` and installs `lucide-react`.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/crisp/ui/feedback-widget.tsx"
+  title="components/ui/feedback-widget.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { FeedbackForm, FeedbackWidget } from "@/components/ui/feedback-widget"
+
+export function LessonFeedback({ lessonId }) {
+  return (
+    <FeedbackWidget
+      className="fixed right-4 bottom-4 z-40"
+      question="How clear was this lesson?"
+      onSend={async ({ score, message }) => {
+        await saveFeedback(lessonId, score, message)
+      }}
+    />
+  )
+}
+
+// Or in the page: <FeedbackForm question="..." onSend={...} />
+```
+
+## Notes
+
+- **Two shapes, one form.** `FeedbackWidget` is a button with a panel above it. `FeedbackForm` sits in the page.
+- **Ask about one thing.** "How clear was this lesson?" gets better answers than "Any feedback?".
+- **A failed send keeps the text.** If `onSend` rejects, the form says so and the person can try again.
+- **Keyboard.** Opening moves focus into the panel; Escape closes it and returns focus to the button.
+
+## What it does not do
+
+- **It does not store anything.** Do that in `onSend`.
+- **It does not limit how often someone sends.** Do that on your server.
+- **It does not ask who they are.** Add that from the session, and say so if answers are not anonymous.
+
+## Props
+
+| Prop        | Type                                            | Description                                       |
+| ----------- | ----------------------------------------------- | ------------------------------------------------- |
+| `question`  | `string`                                        | What you are asking about. Required.              |
+| `onSend`    | `({ score, message }) => void \| Promise<void>` | Required.                                         |
+| `lowLabel`  | `string`                                        | What 1 means. Default "Not at all".               |
+| `highLabel` | `string`                                        | What 5 means. Default "Very".                     |
+| `thanks`    | `ReactNode`                                     | Shown after sending.                              |
+| `label`     | `string`                                        | Widget only. The button text. Default "Feedback". |
+| `className` | `string`                                        | On the widget, positions it.                      |
+
+## Agent prompt
+
+Paste this into your coding agent (Claude Code, Cursor, Codex or similar) in your project. Replace the bracketed parts with your own.
+
+```text
+Goal: ask people how clear each [lesson or page] was, and let them add a note.
+
+Install: npx shadcn@latest add https://realgood.site/r/feedback-widget.json
+Read the installed files (components/ui/feedback-widget.tsx) before writing any code. Do not guess props.
+
+Contract:
+<FeedbackWidget question onSend={({ score, message }) => Promise} label? lowLabel? highLabel? thanks? className? />
+<FeedbackForm ... />  // the same form inside a page
+
+Wiring rule: save the score, note and page id in onSend, and throw if the save fails. Validate score 1 to 5 and limit message length on the server.
+
+States to handle: no score (Send is off), score picked, sending, sent, failed (text kept).
+
+Acceptance checks (run them and show me the output):
+1. Typecheck and lint pass.
+2. Send is disabled until a score is picked.
+3. A rejected onSend shows the retry message and keeps the note.
+4. Escape closes the panel and focus returns to the button.
+
+UI only: storage, rate limits and consent are mine to build. No new dependencies or abstractions beyond this. If something is unclear, ask me.
+```
+
+## Examples by sector
+
+Example data only, to show the wording. These are not claims about any real organisation.
+
+- **Education.** How clear was this lesson?
+- **Manufacturing.** How ready do you feel to run this machine alone?
+- **Engineering.** How useful was this design review?
+- **Health.** How clear was this module? Staff only; ask people not to write patient details.
+
+## Next
+
+Comes after: [`quiz`](/docs/components/quiz), [`day-agenda`](/docs/components/day-agenda). Leads to: [`learning-site`](/docs/components/learning-site).

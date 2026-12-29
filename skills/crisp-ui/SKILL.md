@@ -1,6 +1,6 @@
 ---
 name: crisp-ui
-description: "Install and use the Real Good Site building blocks, the UI parts its finished tools are made of, published as a shadcn registry (status-strip, status-notify, table-view, data-table, calibration-desk, recipient-roster, alert-rules-lib, alert-rules, save-bar, confirm-send, approval, approval-step, notify-envelope, quiz-lib, quiz, audit-event, audit-timeline). Use when building an admin or internal-tool screen that shows how a job is going, lets a person choose who is notified and sends a message, or when the user mentions Real Good Site, realgood.site or crisp-ui. UI only: it does not provide a backend and does not make anything compliant."
+description: "Install and use the Real Good Site parts, published as a shadcn registry (quiz-lib, quiz, site-header, onboarding-form, lesson-sidebar, day-agenda, feedback-widget, learning-site, status-strip, status-notify, table-view, data-table, calibration-desk, recipient-roster, alert-rules-lib, alert-rules, save-bar, confirm-send, approval, approval-step, notify-envelope, audit-event, audit-timeline). Use when building a training, course or onboarding site (header, lesson sidebar, onboarding form, quiz, agenda, feedback), an admin or internal-tool screen that shows how a job is going, lets a person choose who is notified and sends a message, or when the user mentions Real Good Site, realgood.site or crisp-ui. UI only: it does not provide a backend and does not make anything compliant."
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 # Real Good Site
 
-Real Good Site makes finished tools for whoever keeps the spreadsheet. These are its building blocks, the UI parts those tools are made of, published as a shadcn registry. You install the source into the project with the stock `shadcn` CLI and then own it; there is no package to upgrade. It is UI only.
+Real Good Site is a set of parts for sites that teach, onboard and check what people know, and for the tools that track it. They are published as a shadcn registry. You install the source into the project with the stock `shadcn` CLI and then own it; there is no package to upgrade. It is UI only.
 
 ## Install
 
@@ -41,13 +41,23 @@ Pick items in this order. It is a recommended path for a workflow screen, not a 
 | See | What is happening? | `status-strip`, `status-notify`, `table-view`, `data-table`, `calibration-desk` |
 | Decide | What needs me, and who hears? | `recipient-roster`, `alert-rules-lib`, `alert-rules` |
 | Act | Do it safely. | `save-bar`, `confirm-send`, `approval`, `approval-step` |
-| Confirm | Did it work, who knows? | `notify-envelope`, `quiz-lib`, `quiz` |
+| Confirm | Did it work, who knows? | `notify-envelope` |
 | Record | Can I prove who did what? | `audit-event`, `audit-timeline` |
+
+A training, course or onboarding site is made of the `site` items instead: `quiz-lib`, `quiz`, `site-header`, `onboarding-form`, `lesson-sidebar`, `day-agenda`, `feedback-widget`, `learning-site`. `learning-site` installs them wired together.
 
 ## Items
 
 | Item | Stage | What it is | Install | Docs |
 | --- | --- | --- | --- | --- |
+| `quiz-lib` | site | Pure helpers for a tap-to-answer quiz: grade a pick, tally a set of picks, build an empty pick list, and check that your questions are well formed. | `npx shadcn@latest add https://realgood.site/r/quiz-lib.json` | https://realgood.site/docs/components/quiz.md |
+| `quiz` | site | Tap an answer and see at once whether it was right, and which option was. One attempt per question, then it locks; the footer shows the score and Try again. | `npx shadcn@latest add https://realgood.site/r/quiz.json` | https://realgood.site/docs/components/quiz.md |
+| `site-header` | site | Brand, links and one action that is always visible. Folds into a menu when the header itself is narrow. | `npx shadcn@latest add https://realgood.site/r/site-header.json` | https://realgood.site/docs/components/site-header.md |
+| `onboarding-form` | site | One question at a time, with a progress bar, a way back and a clear message when an answer is missing. | `npx shadcn@latest add https://realgood.site/r/onboarding-form.json` | https://realgood.site/docs/components/onboarding-form.md |
+| `lesson-sidebar` | site | A course outline with overall progress and the state of every lesson: done, open or locked. | `npx shadcn@latest add https://realgood.site/r/lesson-sidebar.json` | https://realgood.site/docs/components/lesson-sidebar.md |
+| `day-agenda` | site | What is happening day by day, for everyone or one person. Cancelled events stay in the list, struck through. | `npx shadcn@latest add https://realgood.site/r/day-agenda.json` | https://realgood.site/docs/components/day-agenda.md |
+| `feedback-widget` | site | A score from 1 to 5 and an optional note, as a button that opens a small panel or placed in the page. | `npx shadcn@latest add https://realgood.site/r/feedback-widget.json` | https://realgood.site/docs/components/feedback-widget.md |
+| `learning-site` | site | A whole training site on one screen: header, course outline, first-visit form, lesson with quiz, agenda and feedback. | `npx shadcn@latest add https://realgood.site/r/learning-site.json` | https://realgood.site/docs/components/learning-site.md |
 | `status-strip` | see | A headline number, a segmented bar and a legend for the stages of one whole, with a slot for the action that acts on it. | `npx shadcn@latest add https://realgood.site/r/status-strip.json` | https://realgood.site/docs/components/status-strip.md |
 | `status-notify` | see to confirm | A status headline, a confirm-then-send action, and one recipient roster with save/discard, wired together. | `npx shadcn@latest add https://realgood.site/r/status-notify.json` | https://realgood.site/docs/components/status-notify.md |
 | `table-view` | see | Pure helpers for a list of rows: named views with counts, a stable sort, and selection that drops rows that are no longer there. | `npx shadcn@latest add https://realgood.site/r/table-view.json` | https://realgood.site/docs/components/data-table.md |
@@ -61,8 +71,6 @@ Pick items in this order. It is a recommended path for a workflow screen, not a 
 | `approval` | act | Pure helpers: settle an approval from its approvers' decisions under an all, any or minimum policy, check who can decide, and validate a decision's reason. | `npx shadcn@latest add https://realgood.site/r/approval.json` | https://realgood.site/docs/components/approval-step.md |
 | `approval-step` | act | A sign-off with a stated reason and meaning: approvers with state as text and decision time, a policy sentence, Approve and Reject behind an inline confirm for the one person who can still decide, and a read-only explanation for everyone else. | `npx shadcn@latest add https://realgood.site/r/approval-step.json` | https://realgood.site/docs/components/approval-step.md |
 | `notify-envelope` | confirm | Pure helpers: build a roster from per-channel lists, compare lists, and build a one-message To/Cc envelope. | `npx shadcn@latest add https://realgood.site/r/notify-envelope.json` | https://realgood.site/docs/components/notify-envelope.md |
-| `quiz-lib` | confirm | Pure helpers for a tap-to-answer quiz: grade a pick, tally a set of picks, build an empty pick list, and check that your questions are well formed. | `npx shadcn@latest add https://realgood.site/r/quiz-lib.json` | https://realgood.site/docs/components/quiz.md |
-| `quiz` | confirm | Tap an answer and see at once whether it was right, and which option was. One attempt per question, then it locks; the footer shows the score and Try again. | `npx shadcn@latest add https://realgood.site/r/quiz.json` | https://realgood.site/docs/components/quiz.md |
 | `audit-event` | record | The shared AuditEvent type, plus pure helpers to build one on the server (reason can be required), group by day in a time zone, filter, and format times. | `npx shadcn@latest add https://realgood.site/r/audit-event.json` | https://realgood.site/docs/components/audit-timeline.md |
 | `audit-timeline` | record | A read-only 'who did what, when, and why' list of recorded events, grouped by day, with outcome text and icon, a visible reason, filters, and honest empty, error and stale states. | `npx shadcn@latest add https://realgood.site/r/audit-timeline.json` | https://realgood.site/docs/components/audit-timeline.md |
 

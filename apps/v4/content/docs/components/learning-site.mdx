@@ -1,0 +1,139 @@
+---
+title: Learning site
+description: A whole training site on one screen. Header, course outline, first-visit form, lesson with quiz, agenda and feedback.
+---
+
+<ComponentPreview styleName="radix-nova" name="learning-site-demo" />
+
+The six parts wired together, as a place to start. Finish the quiz and the lesson is ticked off, the progress bar moves and the next lesson is offered.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://realgood.site/r/learning-site.json
+```
+
+This also adds the six parts, their helpers and the shadcn `button` and `input`.
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/crisp/blocks/learning-site.tsx"
+  title="components/learning-site.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LearningSite } from "@/components/learning-site"
+
+export function Course() {
+  return (
+    <LearningSite
+      brand="Harbour Kitchen"
+      links={[{ label: "Lessons", href: "/", current: true }]}
+      course="New starter course"
+      sections={sections}
+      lessons={lessons}
+      onboarding={steps}
+      events={events}
+      hide={["agenda"]}
+      onLessonDone={(lessonId, result) => save(lessonId, result.correct)}
+    />
+  )
+}
+```
+
+## Notes
+
+- **Your content is plain data.** Sections, lessons, questions and events are props, so they can come from a file or a database.
+- **`hide`** leaves parts out: `header`, `sidebar`, `onboarding`, `quiz`, `agenda` or `feedback`.
+- **It lays out by its own width**, so it works in a page or a panel. This needs Tailwind v4.
+- **Then make it yours.** It is one file. Most people keep the wiring and move the parts around.
+
+## What it does not do
+
+- **It has no sign-in and no database.** Progress is in memory until you save it in `onLessonDone`.
+- **A finished quiz counts as done, whatever the score.** Change that line if you need a pass mark.
+- **It does not prove anyone learned anything**, and it makes no compliance claim.
+
+## Props
+
+| Prop           | Type                                            | Description                      |
+| -------------- | ----------------------------------------------- | -------------------------------- |
+| `brand`        | `ReactNode`                                     | Logo or name. Required.          |
+| `links`        | `SiteHeaderLink[]`                              | Header links. Required.          |
+| `course`       | `string`                                        | The course name. Required.       |
+| `sections`     | `LessonSection[]`                               | The outline. Required.           |
+| `lessons`      | `Record<string, { body, questions }>`           | Content by lesson id. Required.  |
+| `onboarding`   | `OnboardingStep[]`                              | First-visit questions. Required. |
+| `events`       | `AgendaEvent[]`                                 | The week ahead. Required.        |
+| `initialDone`  | `string[]`                                      | Lessons finished earlier.        |
+| `people`       | `AgendaPerson[]`                                | Adds the agenda filter.          |
+| `today`        | `string`                                        | `YYYY-MM-DD`.                    |
+| `hide`         | `LearningSitePart[]`                            | Parts to leave out.              |
+| `onOnboarded`  | `(answers) => void \| Promise<void>`            | Save the first-visit answers.    |
+| `onLessonDone` | `(lessonId, result) => void`                    | Save progress.                   |
+| `onFeedback`   | `(lessonId, feedback) => void \| Promise<void>` | Save feedback.                   |
+
+## Agent prompt
+
+Paste this into your coding agent (Claude Code, Cursor, Codex or similar) in your project. Replace the bracketed parts with your own.
+
+```text
+Goal: build a training site for [who] that teaches [what], starting from a working example.
+
+Install: npx shadcn@latest add https://realgood.site/r/learning-site.json
+Read the installed files (components/learning-site.tsx and the parts it imports) before writing any code. Do not guess props.
+
+Contract:
+<LearningSite brand links course sections lessons onboarding events initialDone? people? today? hide? onOnboarded? onLessonDone? onFeedback? />
+Types are exported from the parts and from lib/lessons, lib/onboarding, lib/agenda, lib/quiz.
+
+Wiring rule: keep my content in one data file. Load initialDone for the signed-in person and save in onLessonDone, onOnboarded and onFeedback. Hide the parts I do not need. Ask me for the lessons and questions; do not invent facts.
+
+States to handle: first visit, returning with progress, quiz finished, last lesson finished, a part hidden.
+
+Acceptance checks (run them and show me the output):
+1. Typecheck and lint pass.
+2. Finishing a quiz ticks off the lesson and offers the next open one.
+3. After a reload my saved progress is shown.
+4. checkQuestions from lib/quiz.ts returns [] for every lesson.
+
+UI only: sign-in, storage and access control are mine to build, and it makes no compliance claim. No new dependencies or abstractions beyond this. If something is unclear, ask me.
+```
+
+## Examples by sector
+
+Example data only, to show the wording. These are not claims about any real organisation.
+
+- **Education.** A short course with a quiz per unit and a class timetable.
+- **Manufacturing.** A new starter's first week on the line.
+- **Engineering.** How we name, check and release drawings.
+- **Health.** Policy refreshers for staff. No patient data.
+
+## Next
+
+Comes after: [`feedback-widget`](/docs/components/feedback-widget). Leads to: [`status-strip`](/docs/components/status-strip).

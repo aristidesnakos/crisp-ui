@@ -2,7 +2,7 @@
 
 # Real Good Site
 
-The building blocks behind the finished tools on [realgood.site](https://realgood.site), as a [shadcn registry](https://ui.shadcn.com/docs/registry). Copy any of them into your own project with the stock `shadcn` CLI, or point your AI assistant at the site and have it do that for you.
+Parts for sites that teach, onboard and check what people know, live on [realgood.site](https://realgood.site), as a [shadcn registry](https://ui.shadcn.com/docs/registry). Copy any of them into your own project with the stock `shadcn` CLI, or point your AI assistant at the site and have it do that for you.
 
 There is no package to upgrade: you install the source and own it. The blocks are UI only. Sending, storage and access control are yours to build.
 
@@ -20,6 +20,12 @@ There is no package to upgrade: you install the source and own it. The blocks ar
 | `approval`         | Pure helpers: settle an approval under an all, any or minimum rule  |
 | `approval-step`    | A sign-off with a stated reason, behind an inline confirm           |
 | `notify-envelope`  | Pure helpers: roster from lists, list comparison, one-message To/Cc |
+| `learning-site` | A whole training site: the six parts below, wired together |
+| `site-header` | Brand, links and one action that stays visible |
+| `onboarding-form` | One question at a time, with a way back |
+| `lesson-sidebar` | Course outline with progress, done and locked lessons |
+| `day-agenda` | What is happening day by day, per person |
+| `feedback-widget` | A score from 1 to 5 and an optional note |
 | `quiz`             | Tap an answer, see at once whether it was right; score and retry    |
 | `quiz-lib`         | Pure helpers: grade a pick, tally picks, check your questions       |
 | `audit-timeline`   | Read-only "who did what, when, and why" list, grouped by day        |
@@ -29,7 +35,7 @@ There is no package to upgrade: you install the source and own it. The blocks ar
 | `calibration-desk` | The whole See to Record arc on one screen, as a worked example      |
 
 ```bash
-npx shadcn@latest add https://realgood.site/r/status-notify.json
+npx shadcn@latest add https://realgood.site/r/learning-site.json
 ```
 
 ## Develop

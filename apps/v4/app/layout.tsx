@@ -26,11 +26,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   description: siteConfig.description,
   keywords: [
+    "training site components",
+    "quiz component",
+    "onboarding form",
+    "lesson sidebar",
+    "feedback widget",
     "training tracker",
-    "training records",
-    "certificates",
-    "calibration",
-    "building blocks",
     "shadcn",
   ],
   openGraph: {
