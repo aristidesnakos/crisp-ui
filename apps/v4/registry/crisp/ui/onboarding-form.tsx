@@ -24,6 +24,8 @@ export interface OnboardingFormProps
   finishLabel?: string
   /** Shown once `onComplete` succeeds. */
   done?: React.ReactNode | ((answers: OnboardingAnswers) => React.ReactNode)
+  /** The heading level that fits the page around it. Default "h3". */
+  headingAs?: "h2" | "h3" | "h4"
 }
 
 /**
@@ -35,6 +37,7 @@ function OnboardingForm({
   onComplete,
   finishLabel = "Finish",
   done = "All set.",
+  headingAs: Heading = "h3",
   className,
   ...props
 }: OnboardingFormProps) {
@@ -46,17 +49,31 @@ function OnboardingForm({
   )
   const baseId = React.useId()
   const headingRef = React.useRef<HTMLHeadingElement>(null)
+  const formRef = React.useRef<HTMLFormElement>(null)
+  const doneRef = React.useRef<HTMLDivElement>(null)
   // The heading takes focus when the step changes, so a keyboard or screen
   // reader user lands on the new question. Not on first render.
   const moved = React.useRef(false)
+  // The form unmounts once it is saved, and focus would go with it. Set only if
+  // focus was still in the form, so a slow save never pulls someone back.
+  const refocus = React.useRef(false)
 
   React.useEffect(() => {
     if (moved.current) headingRef.current?.focus()
-  }, [at, status])
+  }, [at])
+
+  React.useEffect(() => {
+    if (status === "done" && refocus.current) doneRef.current?.focus()
+  }, [status])
 
   if (status === "done") {
     return (
-      <div role="status" className={cn("flex items-start gap-3", className)}>
+      <div
+        ref={doneRef}
+        role="status"
+        tabIndex={-1}
+        className={cn("flex items-start gap-3 outline-none", className)}
+      >
         <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
           <Check className="size-4" aria-hidden="true" />
         </span>
@@ -98,10 +115,12 @@ function OnboardingForm({
     if (found) return setProblem(found)
     if (!last) return go(at + 1)
 
-    moved.current = true
     setStatus("saving")
     try {
       await onComplete(answers)
+      const focused = document.activeElement
+      refocus.current =
+        focused === document.body || !!formRef.current?.contains(focused)
       setStatus("done")
     } catch {
       setStatus("asking")
@@ -111,6 +130,7 @@ function OnboardingForm({
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={submit}
       className={cn("flex flex-col gap-6", className)}
@@ -136,14 +156,14 @@ function OnboardingForm({
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h3
+          <Heading
             ref={headingRef}
             id={titleId}
             tabIndex={-1}
             className="text-xl font-semibold tracking-tight text-balance outline-none"
           >
             {step.title}
-          </h3>
+          </Heading>
           {step.hint && (
             <p id={hintId} className="text-sm text-muted-foreground">
               {step.hint}
@@ -251,7 +271,12 @@ function OnboardingForm({
         ) : (
           <span />
         )}
-        <Button type="submit" disabled={saving}>
+        {/* Not `disabled` while saving: that would drop focus. */}
+        <Button
+          type="submit"
+          aria-disabled={saving || undefined}
+          className="aria-disabled:opacity-50"
+        >
           {saving ? "Saving…" : last ? finishLabel : "Continue"}
         </Button>
       </div>

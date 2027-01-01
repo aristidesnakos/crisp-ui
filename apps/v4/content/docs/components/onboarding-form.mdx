@@ -82,7 +82,7 @@ export function Welcome() {
 
 - **Nothing is lost on a failed save.** If `onComplete` rejects, the form says so and keeps every answer.
 - **Going back keeps answers.** Back never clears what someone typed or picked.
-- **Focus follows the question.** On each step the new question takes focus, so screen readers read it.
+- **Focus follows the question.** On each step the new question takes focus, so screen readers read it. After the last one, focus moves to the `done` message.
 - **Check answers on your server too.** `answerProblems(steps, answers)` applies the same rules and has no React in it.
 
 ## What it does not do
@@ -99,6 +99,7 @@ export function Welcome() {
 | `onComplete`  | `(answers) => void \| Promise<void>` | Called with every answer. Required.                              |
 | `finishLabel` | `string`                             | Last button. Default "Finish".                                   |
 | `done`        | `ReactNode`                          | Shown after a successful save. Can be a function of the answers. |
+| `headingAs`   | `"h2" \| "h3" \| "h4"`               | Heading level of each question, to fit the page. Default `"h3"`. |
 
 ### OnboardingStep
 
@@ -123,7 +124,7 @@ Install: npx shadcn@latest add https://realgood.site/r/onboarding-form.json
 Read the installed files (components/ui/onboarding-form.tsx, lib/onboarding.ts) before writing any code. Do not guess props.
 
 Contract:
-<OnboardingForm steps={OnboardingStep[]} onComplete={(answers) => Promise} finishLabel? done? />
+<OnboardingForm steps={OnboardingStep[]} onComplete={(answers) => Promise} finishLabel? done? headingAs? />
 OnboardingStep = { id, title, hint?, type: "one" | "many" | "text" | "email", options?, placeholder?, optional? }
 
 Wiring rule: save in onComplete and throw if the save fails. On the server, reject the request unless answerProblems(steps, answers) returns []. Ask only what we use.
