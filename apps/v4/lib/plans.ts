@@ -29,8 +29,8 @@ export const REVIEW: Offer = {
     "We test sign-in and what each role can see and change",
     "We try to open other people's records, so you know if someone else could",
     "A written list of what to fix, most urgent first",
-    "One call to go through it",
-    "The $350 comes off the price if you then ask us to launch it",
+    "One 45-minute call to go through it, within 3 working days",
+    "The $350 comes off the price if you book a launch within 60 days",
   ],
 }
 
@@ -42,11 +42,12 @@ export const LAUNCH: Offer = {
   blurb: "We take one training site or tracker live for you.",
   cta: "Book a launch call",
   features: [
-    "Your content, name and colours in place of the samples",
-    "Sign-in, and roles for who sees what",
+    "Your name, colours and up to 10 lessons in place of the samples",
+    "Sign-in, with two roles for who sees what",
     "Progress and records saved in a database you own",
     "A handover call, so you can run it without us",
-    "30 days of help after launch",
+    "Live two weeks after we have all your content",
+    "30 days of fixes after launch",
   ],
 }
 
