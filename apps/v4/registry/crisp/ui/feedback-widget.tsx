@@ -45,6 +45,15 @@ function FeedbackForm({
     "idle" | "sending" | "sent" | "failed"
   >("idle")
   const id = React.useId()
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const thanksRef = React.useRef<HTMLParagraphElement>(null)
+  // The form unmounts once it is sent, and focus would go with it. Set only if
+  // focus was still in the form, so a slow send never pulls someone back.
+  const refocus = React.useRef(false)
+
+  React.useEffect(() => {
+    if (status === "sent" && refocus.current) thanksRef.current?.focus()
+  }, [status])
 
   const send = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -52,6 +61,9 @@ function FeedbackForm({
     setStatus("sending")
     try {
       await onSend({ score, message: message.trim() })
+      const focused = document.activeElement
+      refocus.current =
+        focused === document.body || !!rootRef.current?.contains(focused)
       setStatus("sent")
     } catch {
       setStatus("failed")
@@ -59,10 +71,14 @@ function FeedbackForm({
   }
 
   return (
-    <div className={className}>
+    <div ref={rootRef} className={className}>
       <div role="status">
         {status === "sent" && (
-          <p className="flex items-start gap-3 py-2">
+          <p
+            ref={thanksRef}
+            tabIndex={-1}
+            className="flex items-start gap-3 py-2 outline-none"
+          >
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
               <Check className="size-3.5" aria-hidden="true" />
             </span>
@@ -133,9 +149,12 @@ function FeedbackForm({
             >
               {status === "failed" ? "That did not send. Try again." : ""}
             </p>
+            {/* Not `disabled` while sending: that would drop focus. */}
             <Button
               type="submit"
-              disabled={score === null || status === "sending"}
+              disabled={score === null}
+              aria-disabled={status === "sending" || undefined}
+              className="aria-disabled:opacity-50"
             >
               {status === "sending" ? "Sending…" : "Send"}
             </Button>

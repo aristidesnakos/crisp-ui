@@ -94,6 +94,17 @@ export function LearningSite({
     () =>
       nextLesson(sections, initialDone)?.id ?? allLessons(sections)[0]?.id ?? ""
   )
+  const titleRef = React.useRef<HTMLHeadingElement>(null)
+  // Set by Next: that button unmounts, so focus moves to the new lesson. Picking
+  // a lesson in the outline keeps focus there.
+  const refocus = React.useRef(false)
+
+  React.useEffect(() => {
+    if (!refocus.current) return
+    refocus.current = false
+    titleRef.current?.focus()
+  }, [current])
+
   const shows = (part: LearningSitePart) => !hide.includes(part)
 
   const lesson = allLessons(sections).find((item) => item.id === current)
@@ -132,6 +143,7 @@ export function LearningSite({
                 className="rounded-xl border bg-card p-5 text-card-foreground"
               >
                 <OnboardingForm
+                  headingAs="h2"
                   steps={onboarding}
                   onComplete={(answers) => onOnboarded?.(answers)}
                   done="Thanks. Your lessons are ready below."
@@ -140,7 +152,11 @@ export function LearningSite({
             )}
             {lesson && (
               <article className="flex flex-col gap-4">
-                <h2 className="text-2xl font-semibold tracking-tight text-balance">
+                <h2
+                  ref={titleRef}
+                  tabIndex={-1}
+                  className="text-2xl font-semibold tracking-tight text-balance outline-none"
+                >
                   {lesson.title}
                 </h2>
                 <div className="max-w-prose text-muted-foreground">
@@ -163,7 +179,10 @@ export function LearningSite({
                 {done.includes(current) && next && (
                   <Button
                     className="self-start"
-                    onClick={() => setCurrent(next.id)}
+                    onClick={() => {
+                      refocus.current = true
+                      setCurrent(next.id)
+                    }}
                   >
                     Next: {next.title}
                   </Button>

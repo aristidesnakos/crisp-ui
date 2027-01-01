@@ -78,7 +78,7 @@ function QuizCard({ question, picked, onPick, number, total }: QuizCardProps) {
   const answered = picked !== null
   const right = isCorrect(question, picked)
   const options = question.options.map(normalise)
-  const answerLetter = optionLetter(question.answer)
+  const answer = options[question.answer]
 
   const stateOf = (index: number): OptionState => {
     if (!answered) return "idle"
@@ -157,6 +157,10 @@ function QuizCard({ question, picked, onPick, number, total }: QuizCardProps) {
               <span lang={option.lang} className="[word-break:keep-all]">
                 {option.label}
               </span>
+              {/* The tick is hidden from screen readers, so say it in words. */}
+              {(state === "correct" || state === "answer") && (
+                <span className="sr-only">, right answer</span>
+              )}
             </button>
           )
         })}
@@ -175,7 +179,21 @@ function QuizCard({ question, picked, onPick, number, total }: QuizCardProps) {
                   : "text-[color:var(--destructive-ink,var(--destructive))]"
               )}
             >
-              {right ? "Correct" : `Not quite. The answer is ${answerLetter}.`}
+              {right ? (
+                "Correct"
+              ) : (
+                // The letters are only visible, so a screen reader gets the
+                // answer itself.
+                <>
+                  Not quite. The answer is{" "}
+                  <span aria-hidden="true">
+                    {optionLetter(question.answer)}.
+                  </span>
+                  <span className="sr-only" lang={answer?.lang}>
+                    {answer?.label}
+                  </span>
+                </>
+              )}
             </p>
             {question.explanation && (
               <div className="text-muted-foreground">
