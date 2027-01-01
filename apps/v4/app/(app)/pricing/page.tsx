@@ -60,7 +60,7 @@ const STEPS = [
   ],
   [
     "It's yours",
-    "A review ends with your fix list. A launch ends with a live site, a handover call and 30 days of help.",
+    "A review ends with your fix list. A launch ends with a live site, a handover call and 30 days of fixes.",
   ],
 ]
 
@@ -74,7 +74,7 @@ const COSTS = [
 const FAQ = [
   [
     "Which one do I need?",
-    `If you or your AI assistant already built it, book the review. If you have the content but no working site, book the launch. If you are not sure, start with the review: its ${REVIEW.price} comes off the launch price.`,
+    `If you or your AI assistant already built it, book the review. If you have the content but no working site, book the launch. If you are not sure, start with the review: its ${REVIEW.price} comes off the launch price if you book within 60 days.`,
   ],
   [
     "Would a ready-made training platform be better?",
@@ -82,7 +82,11 @@ const FAQ = [
   ],
   [
     "What is not included in a launch?",
-    "Writing your lessons, custom features beyond the parts on this site, and the running costs listed on this page. If you need more, we price it in writing before we start.",
+    "Writing your lessons, more than 10 lessons or two roles, taking payments, video hosting, custom features beyond the parts on this site, and the running costs listed on this page. If you need more, we price it in writing before we start.",
+  ],
+  [
+    "When do I pay?",
+    "A review is paid up front. A launch is half to book your place and half at handover.",
   ],
   [
     "What happens after the first three launches?",
